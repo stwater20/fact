@@ -1,5 +1,7 @@
 # 持平 LEVEL — 不站隊，只站證據
 
+網站：https://fact.sectools.tw
+
 台灣的事實查核平台：把各家查核**並排比較、交叉比對**，並公開**選題帳本**與**每一次修訂**。
 
 - 競品分析與定位：[`docs/competitive-analysis.md`](docs/competitive-analysis.md)
@@ -62,7 +64,9 @@ GitHub Pages 的來源設為 **GitHub Actions**。`main` 分支有推送時，�
 
 ## 自訂網域（Cloudflare DNS）
 
-在 Cloudflare 的 DNS 設定中新增：
+目前使用 `fact.sectools.tw`：Cloudflare 上一筆 CNAME `fact → stwater20.github.io`（通過 Proxy），GitHub Pages 自訂網域設為 `fact.sectools.tw`。
+
+若要改用其他網域，在 Cloudflare 的 DNS 設定中新增：
 
 **子網域**（例如 `fact.example.com`）
 

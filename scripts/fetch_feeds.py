@@ -29,7 +29,7 @@ from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site", "data", "feed.json")
-UA = "LevelFactCheckAggregator/1.0 (+https://github.com/stwater20/fact)"
+UA = "LevelFactCheckAggregator/1.0 (+https://fact.sectools.tw)"
 KEEP_DAYS = 180
 MAX_ITEMS = 2000
 TPE = timezone(timedelta(hours=8))

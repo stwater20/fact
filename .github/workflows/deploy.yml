@@ -1,0 +1,62 @@
+name: 更新查核資料並部署
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 */3 * * *"   # 每 3 小時（UTC）抓取一次
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 抓取各家查核資料
+        env:
+          COFACTS_APP_ID: ${{ secrets.COFACTS_APP_ID }}
+          GOOGLE_FACTCHECK_API_KEY: ${{ secrets.GOOGLE_FACTCHECK_API_KEY }}
+        run: python scripts/fetch_feeds.py
+
+      - name: 資料有變動就提交（留下公開紀錄）
+        run: |
+          if [ -n "$(git status --porcelain site/data)" ]; then
+            git config user.name "level-data-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site/data
+            git commit -m "data: 更新查核彙整資料"
+            git pull --rebase --autostash origin main
+            git push
+          else
+            echo "資料無變動"
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

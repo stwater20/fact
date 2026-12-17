@@ -1,0 +1,32 @@
+name: 回報可疑訊息
+description: 看到可疑的訊息、圖片或影片？回報給我們。所有進件都會公開，並記入選題帳本。
+title: "[進件] "
+labels: ["進件"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝回報！**請勿貼上任何個人資料**（電話、地址、身分證字號、他人姓名與帳號），這裡的內容全部公開。
+        我們會依照[選題原則](https://github.com/stwater20/fact/blob/main/site/method.html)決定查或不查，兩種決定都會在這裡寫出理由。
+  - type: textarea
+    id: content
+    attributes:
+      label: 訊息內容
+      description: 貼上訊息文字，或描述圖片與影片的內容。
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 原始連結（如有）
+      placeholder: https://
+  - type: dropdown
+    id: channel
+    attributes:
+      label: 在哪裡看到？
+      multiple: true
+      options: [LINE, Facebook, Threads, Instagram, YouTube, TikTok, X, PTT/Dcard, 新聞媒體, 其他]
+  - type: textarea
+    id: why
+    attributes:
+      label: 為什麼覺得可疑？（選填）

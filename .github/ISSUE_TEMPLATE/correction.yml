@@ -1,0 +1,23 @@
+name: 申請更正
+description: 發現我們的查核、彙整或競品資訊有誤？申請內容與處理結果都會公開。
+title: "[更正] "
+labels: ["更正申請"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 有誤的頁面或項目
+      placeholder: 網址，或首頁卡片的標題
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: 哪裡有誤？
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 佐證資料
+      description: 請盡量提供一手資料（原始文件、官方統計、完整影音）的連結。

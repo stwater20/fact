@@ -1,13 +1,13 @@
-name: 申請更正
-description: 發現我們的查核、彙整或競品資訊有誤？申請內容與處理結果都會公開。
-title: "[更正] "
-labels: ["更正申請"]
+name: 回報錯誤
+description: 頁面內容有誤、連結失效，或看到政治類廣告？回報內容與處理結果都會公開。
+title: "[回報] "
+labels: ["回報"]
 body:
   - type: input
     id: url
     attributes:
       label: 有誤的頁面或項目
-      placeholder: 網址，或首頁卡片的標題
+      placeholder: 網址，或段落標題（例如「六種常見手法」）
     validations:
       required: true
   - type: textarea

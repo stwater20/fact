@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 方法論與選題原則
-    url: https://fact.sectools.tw/method.html#selection
-    about: 回報前，可以先看看我們如何決定查哪些題目。
+  - name: 想查證一則訊息？
+    url: https://fact.sectools.tw/#where
+    about: 本站不做個別查核，請到這裡列出的查核單位或 Cofacts 查詢。

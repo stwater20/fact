@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T04:18:27Z",
+ "generated_at": "2026-12-18T11:29:36Z",
  "sources": {
   "tfc": {
    "name": "台灣事實查核中心",
@@ -8,7 +8,7 @@
    "license": "引用標題與連結，著作權屬原單位",
    "ok": true,
    "fetched": 10,
-   "total": 11
+   "total": 13
   },
   "mygopen": {
    "name": "MyGoPen",
@@ -41,6 +41,24 @@
   }
  },
  "items": [
+  {
+   "id": "tfc-eccb06fc52a4",
+   "source": "tfc",
+   "title": "持有居留許可的移工，依法可參與合法的集會遊行，並無網傳違法疑慮",
+   "original_title": "持有居留許可的移工，依法可參與合法的集會遊行，並無網傳違法疑慮",
+   "url": "https://tfc-taiwan.org.tw/fact-check-reports/taiwan-immigration-act-migrant-assembly-rights-explained/",
+   "date": "2026-12-18T10:36:50Z",
+   "label": null
+  },
+  {
+   "id": "tfc-43372bfe21c0",
+   "source": "tfc",
+   "title": "網傳「柯建銘批評民進黨」影片經AI變造，並非真實發言",
+   "original_title": "網傳「柯建銘批評民進黨」影片經AI變造，並非真實發言",
+   "url": "https://tfc-taiwan.org.tw/fact-check-reports/fake-ai-video-ker-chien-ming-attacking-dpp/",
+   "date": "2026-12-18T10:29:01Z",
+   "label": null
+  },
   {
    "id": "mygopen-fa10b9d198db",
    "source": "mygopen",

@@ -2,24 +2,34 @@
 
 網站：https://fact.sectools.tw
 
-一頁式的媒體識讀提醒頁。本站不替任何訊息判斷真假，只用四個動作（停、查、比、溯）、六種常見手法、一張轉傳前檢查清單，提醒大家轉傳之前先查一下。頁面由四位原創角色（小停、阿查、比比、小溯）解說。
+一頁式的媒體識讀提醒頁。本站不替任何訊息判斷真假，只提醒大家轉傳之前先查一下。
+
+## 頁面
+
+1. **謠言改稿**：一則虛構的轉傳訊息，紅筆逐一圈出可疑之處（過時的單位名稱、沒有出處的「證實」、沒有日期的「明天」、驚嘆號、情緒勒索），最後蓋上「未經查證」。
+2. **三秒實驗**：要按住三秒才能「轉傳」的按鈕，按住時依序出現三個該問自己的問題。滑鼠、觸控、鍵盤（空白鍵）都能用。
+3. **停查比溯**：四個巨大的字，捲動到畫面內時填滿墨色。
+4. **標本室**：六種常見手法，每一種都做成可以看的小標本（舊照片的日期、被剪掉的前後文、AI 的錯字與多一根手指、仿冒網址、假專家、情緒標題）。
+5. **轉傳許可證**：六題全部打勾才會蓋上「可以轉」，純 CSS，不記錄任何資料。
+6. **教家人的三個問題**：跑馬燈。
+7. **去哪裡查**、**關於本站**（廣告與隱私權說明）。
+
+視覺只用墨、紙、朱三色，避開台灣的政黨色；支援深色模式與「減少動態效果」設定。
 
 ## 專案結構
 
 ```
-site/                     靜態網站（GitHub Pages 直接部署這個資料夾）
-  index.html              唯一的頁面
+site/                 靜態網站（GitHub Pages 直接部署這個資料夾）
+  index.html          唯一的頁面
   404.html
-  assets/style.css        樣式（墨、紙、朱，避開政黨色）
-  assets/chars/           角色立繪（ting / cha / bi / su，.webp＋.png）
-scripts/characters.json   角色設定與 ComfyUI 提示詞
-scripts/comfy_generate.py 用本機 ComfyUI 批次產生立繪
-.github/workflows/        推送到 main 就部署
-.github/ISSUE_TEMPLATE    回報錯誤（含看到政治類廣告）
-docs/                     早期的競品研究（已封存）
+  assets/style.css    樣式
+  assets/app.js       三秒實驗與捲動效果（約 100 行，不收集資料）
+.github/workflows/    推送到 main 就部署
+.github/ISSUE_TEMPLATE 回報錯誤（含看到政治類廣告）
+docs/                 早期的競品研究（已封存）
 ```
 
-沒有建置步驟、沒有 JavaScript 檔案，也沒有 npm 相依套件。
+沒有建置步驟，也沒有 npm 相依套件。
 
 ## 本機預覽
 
@@ -29,33 +39,12 @@ python3 -m http.server 8765 --directory site
 
 接著打開 http://127.0.0.1:8765 。
 
-## 角色立繪（ComfyUI）
-
-立繪還沒放進 `site/assets/chars/` 之前，頁面會顯示角色的代表字（停、查、比、溯）當作佔位，不會破圖。
-
-在裝有 ComfyUI 的電腦上：
-
-1. 在 `scripts/characters.json` 的 `checkpoint` 填入你的 SDXL 動漫模型檔名，並確認該模型的授權**允許商業使用**（本站有廣告）。
-2. 啟動 ComfyUI（預設 `http://127.0.0.1:8188`），每個角色先產生 4 張候選圖，存到 `generated/`（不會提交）：
-
-```bash
-python3 scripts/comfy_generate.py --count 4
-```
-
-3. 挑好之後裝進網站。有安裝 Pillow 會裁成 768×1152 並輸出 WebP：
-
-```bash
-python3 scripts/comfy_generate.py --install generated/ting-1101.png ting
-```
-
-角色都是本站原創，請不要在提示詞加入既有作品的角色名、畫風名或 LoRA。頁面「關於本站」已註明插圖由 AI 生成。
-
 ## 廣告
 
 上線廣告前：
 
 - 把聯播網提供的程式碼加進 `site/index.html` 的 `<head>`，並在 `site/` 放 `ads.txt`。
-- 廣告位置不要放在「四個動作」與「檢查清單」中間，並標示「廣告」。
+- 廣告不要放在「謠言改稿」「三秒實驗」「轉傳許可證」裡面，並標示「廣告」。
 - 在廣告後台封鎖政治、選舉類別（頁面上已這樣承諾）。
 - 若聯播網不是 Google AdSense，修改「關於本站 → 隱私權」的說明。
 
@@ -70,4 +59,4 @@ Cloudflare 上一筆 CNAME `fact → stwater20.github.io`。開啟 Cloudflare Pr
 ## 授權
 
 - 程式碼：MIT
-- 本站原創內容與角色：CC BY-SA 4.0
+- 本站原創內容：CC BY-SA 4.0

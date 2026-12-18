@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>持平 LEVEL｜轉傳之前，先停三秒</title>
-<meta name="description" content="看到讓你生氣、害怕、急著分享的訊息？先停、查、比、溯。四個動作、六種常見手法、一張轉傳前檢查清單，陪你練習媒體識讀。">
+<meta name="description" content="一則謠言被紅筆改稿、一顆要按住三秒才能轉傳的按鈕、一張會自己蓋章的檢查清單。用四個動作練習分辨網路訊息：停、查、比、溯。">
 <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13120f" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -16,8 +16,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -29,224 +30,246 @@
       <span><span class="zh">持平</span><span class="en">LEVEL</span></span>
     </a>
     <nav class="nav" aria-label="本頁導覽">
-      <a href="#steps">四個動作</a>
-      <a href="#tricks">常見手法</a>
-      <a href="#checklist">檢查清單</a>
+      <a href="#hold">三秒實驗</a>
+      <a href="#steps">停查比溯</a>
+      <a href="#tricks">六種手法</a>
+      <a href="#permit">轉傳許可證</a>
       <a href="#where">去哪裡查</a>
-      <a href="#about">關於本站</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-<!-- 主視覺 -->
+<!-- ① 主視覺：一則謠言，被紅筆改稿 -->
 <section class="hero" id="top">
-  <div class="wrap grid">
-    <div>
-      <div class="eyebrow">媒體識讀 · 轉傳之前</div>
-      <h1><span class="line">轉傳之前，</span><span class="line"><em>先停</em>三秒。</span></h1>
-      <p class="lede">讓你很生氣、很害怕、很想馬上分享的訊息，最需要先查一下。這裡沒有替你判斷真假，只有四個動作，陪你自己練習。</p>
-      <div class="btns">
-        <a class="btn solid" href="#steps">開始練習 <span class="arr">→</span></a>
-        <a class="btn ghost" href="#checklist">直接看檢查清單</a>
+  <div class="wrap">
+    <div class="hero-meta">
+      <span class="tag">示範稿</span>
+      <span>一則典型的轉傳訊息<span class="dim">（內容虛構）</span></span>
+      <span class="dim right">收到時間 07:42 · 已轉傳 1,284 次</span>
+    </div>
+
+    <div class="proof">
+      <p class="rumor" aria-describedby="proof-notes">
+        【緊急通知】<span class="m m-circle" data-n="1">衛生署</span><span class="m m-under" data-n="2">證實</span>，<span class="m m-box" data-n="3">明天起</span>全台停水三天<span class="m m-wave" data-n="4">！！</span><span class="m m-strike" data-n="5">一定要轉給你愛的人，不然就來不及了</span>！！！
+      </p>
+      <div class="stamp stamp-hero" aria-hidden="true"><span>未經查證</span><small>DO NOT FORWARD</small></div>
+
+      <ol class="notes" id="proof-notes" aria-label="改稿意見">
+        <li><b>衛生署</b>2013 年就改制成衛福部了。單位名稱過時，是老謠言換新包裝的常見線索。</li>
+        <li><b>證實</b>誰證實？在哪裡證實？沒有出處的「證實」等於沒說。</li>
+        <li><b>明天起</b>哪一天的明天？轉傳訊息沒有日期，可能已經流傳好幾年。</li>
+        <li><b>！！</b>驚嘆號越多，越想讓你來不及想。</li>
+        <li><b>來不及</b>用愛和恐懼逼你轉傳，是設計好的情緒按鈕。</li>
+      </ol>
+    </div>
+
+    <div class="verdict">
+      <h1><span>轉傳之前，</span><span><em>先停</em>三秒。</span></h1>
+      <div>
+        <p>這個網站不替你判斷真假。我們只想讓更多人養成一個小習慣：看到讓你很生氣、很害怕、很想馬上分享的訊息時，先停下來，查一下。</p>
+        <a class="btn solid" href="#hold">試試看三秒有多長 <span class="arr">↓</span></a>
       </div>
     </div>
-    <figure class="guide guide-hero">
-      <div class="portrait" data-mono="停">
-        <picture><source type="image/webp" srcset="assets/chars/ting.webp"><img src="assets/chars/ting.png" alt="本站導覽角色小停：黑色短髮、別著朱色髮夾，手拿水平儀" width="768" height="1152" onerror="this.hidden=true"></picture>
-      </div>
-      <figcaption class="bubble">
-        <b>小停</b>
-        <p>情緒被點燃的時候，就是最該停下來的時候。先深呼吸三秒，再決定要不要轉。</p>
-      </figcaption>
-    </figure>
   </div>
 </section>
 
-<!-- §01 四個動作 -->
+<!-- ② 三秒實驗：按住才能轉傳 -->
+<section class="hold-sec" id="hold">
+  <div class="wrap hold-grid">
+    <div>
+      <div class="kicker">實驗 · 三秒</div>
+      <h2 class="display">按住三秒，<br>才能轉傳。</h2>
+      <p class="lead">如果每個轉傳按鈕都要按住三秒，網路上的謠言會少很多。這三秒，剛好夠你問自己三個問題。</p>
+    </div>
+    <div class="holder">
+      <button class="hold-btn" type="button" id="hold-btn" aria-describedby="hold-q">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="92"/><circle class="ring" cx="100" cy="100" r="92" pathLength="100"/></svg>
+        <span class="hold-label">按住<br>轉傳</span>
+        <span class="hold-count" aria-hidden="true"></span>
+      </button>
+      <p class="hold-q" id="hold-q" aria-live="polite">按住按鈕（或按住空白鍵）三秒鐘。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 停查比溯 -->
 <section class="section" id="steps">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">§ 01</div>
-      <div>
-        <h2>停、查、比、溯</h2>
-        <p>不需要專業工具，也不用花很多時間。看到可疑的訊息，照這四個動作走一遍就好。</p>
-      </div>
+      <div class="kicker">四個動作</div>
+      <h2>不需要專業工具，<br>只需要四個字。</h2>
     </div>
-    <div class="steps">
-      <article class="step">
-        <div class="avatar" data-mono="停"><picture><source type="image/webp" srcset="assets/chars/ting.webp"><img src="assets/chars/ting.png" alt="" width="768" height="1152" loading="lazy" onerror="this.hidden=true"></picture></div>
-        <div class="step-body">
-          <div class="no">01 · 停</div>
-          <h3>先停下來</h3>
-          <p>注意自己的情緒。訊息越讓你激動、越催你「快轉給家人」，越可能是設計好的。</p>
-          <blockquote><b>小停</b>可靠的資訊不會限時，晚三秒轉傳不會怎樣。</blockquote>
-        </div>
-      </article>
-      <article class="step">
-        <div class="avatar" data-mono="查"><picture><source type="image/webp" srcset="assets/chars/cha.webp"><img src="assets/chars/cha.png" alt="" width="768" height="1152" loading="lazy" onerror="this.hidden=true"></picture></div>
-        <div class="step-body">
-          <div class="no">02 · 查</div>
-          <h3>查來源</h3>
-          <p>這是誰說的？最早從哪裡發出來？發文的帳號、網站平常在發什麼？</p>
-          <blockquote><b>阿查</b>截圖不是出處。往回找，找到第一個說這件事的人。</blockquote>
-        </div>
-      </article>
-      <article class="step">
-        <div class="avatar" data-mono="比"><picture><source type="image/webp" srcset="assets/chars/bi.webp"><img src="assets/chars/bi.png" alt="" width="768" height="1152" loading="lazy" onerror="this.hidden=true"></picture></div>
-        <div class="step-body">
-          <div class="no">03 · 比</div>
-          <h3>比對其他說法</h3>
-          <p>換兩、三個不同的地方查同一件事：其他媒體、查核單位、當事人或主管機關怎麼說？</p>
-          <blockquote><b>比比</b>只有一個地方在講的大消息，要特別小心。</blockquote>
-        </div>
-      </article>
-      <article class="step">
-        <div class="avatar" data-mono="溯"><picture><source type="image/webp" srcset="assets/chars/su.webp"><img src="assets/chars/su.png" alt="" width="768" height="1152" loading="lazy" onerror="this.hidden=true"></picture></div>
-        <div class="step-body">
-          <div class="no">04 · 溯</div>
-          <h3>回到原始脈絡</h3>
-          <p>照片、影片、引述都有原本的時間、地點和前後文。找到完整版，再看看意思有沒有被改掉。</p>
-          <blockquote><b>小溯</b>用以圖搜圖往回追，常常會發現是好幾年前的舊聞。</blockquote>
-        </div>
-      </article>
-    </div>
+    <ol class="glyphs">
+      <li>
+        <span class="glyph" aria-hidden="true">停</span>
+        <div class="g-body"><span class="g-no">01 · STOP</span><h3>先停下來</h3><p>注意自己的情緒。越讓你激動、越催你「快轉」的訊息，越可能是設計好的。</p></div>
+      </li>
+      <li>
+        <span class="glyph" aria-hidden="true">查</span>
+        <div class="g-body"><span class="g-no">02 · SOURCE</span><h3>查來源</h3><p>這是誰說的？最早從哪裡發出？截圖不是出處，往回找到第一個說的人。</p></div>
+      </li>
+      <li>
+        <span class="glyph" aria-hidden="true">比</span>
+        <div class="g-body"><span class="g-no">03 · COMPARE</span><h3>比對其他說法</h3><p>換兩、三個地方查同一件事。只有一個地方在講的大消息，要特別小心。</p></div>
+      </li>
+      <li>
+        <span class="glyph" aria-hidden="true">溯</span>
+        <div class="g-body"><span class="g-no">04 · TRACE</span><h3>回到原始脈絡</h3><p>照片、影片、引述都有原本的時間地點和前後文。找到完整版，看看意思有沒有被改掉。</p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- §02 常見手法 -->
+<!-- ④ 六種手法：每一種都做成標本 -->
 <section class="section tint" id="tricks">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">§ 02</div>
-      <div>
-        <h2>六種常見手法</h2>
-        <p>可疑訊息的套路其實不多。認得這幾種，下次看到就會多一分警覺。</p>
-      </div>
+      <div class="kicker">標本室</div>
+      <h2>六種常見手法，<br>一次看清楚。</h2>
     </div>
-    <div class="tricks">
-      <article class="trick"><div class="no">01</div><h3>舊圖新用</h3><p>把多年前、其他國家的照片或影片，說成剛剛在這裡發生。</p><p class="how"><b>怎麼看</b>用以圖搜圖找最早出現的時間與地點。</p></article>
-      <article class="trick"><div class="no">02</div><h3>斷章取義</h3><p>剪掉前後文的影片或引述，讓一句話的意思完全相反。</p><p class="how"><b>怎麼看</b>找完整影片、逐字稿或原始文件。</p></article>
-      <article class="trick"><div class="no">03</div><h3>AI 生成與變造</h3><p>以假亂真的照片、聲音與影片，越來越容易做出來。</p><p class="how"><b>怎麼看</b>注意手指、文字、光影是否怪異；更重要的是找原始發布者。</p></article>
-      <article class="trick"><div class="no">04</div><h3>偽冒官方或品牌</h3><p>「帳戶異常」「中獎通知」「補助快領」，引你點連結、輸入個資或付款。</p><p class="how"><b>怎麼看</b>檢查網址拼字；不確定就撥 165 或官方客服確認。</p></article>
-      <article class="trick"><div class="no">05</div><h3>假專家、假研究</h3><p>「醫師說」「研究證實」，卻找不到這位醫師或這篇研究。</p><p class="how"><b>怎麼看</b>搜尋人名與研究出處，看主管機關怎麼說。</p></article>
-      <article class="trick"><div class="no">06</div><h3>情緒標題</h3><p>「震驚」「快轉給家人」「明天就刪」，用情緒和時限逼你行動。</p><p class="how"><b>怎麼看</b>越急越要停，回到第一個動作。</p></article>
+    <div class="specimens">
+
+      <article class="spec">
+        <div class="spec-demo demo-photo" aria-hidden="true">
+          <div class="photo"><span class="cam-date">2011 08 21</span></div>
+          <span class="claim">「昨天拍的」</span>
+        </div>
+        <div class="spec-text"><span class="spec-no">01</span><h3>舊圖新用</h3><p>多年前、其他地方的照片，被說成剛剛在這裡發生。</p><p class="how">用以圖搜圖，找最早出現的時間和地點。</p></div>
+      </article>
+
+      <article class="spec">
+        <div class="spec-demo demo-cut" aria-hidden="true">
+          <p><span class="faded">我從來沒有說過</span><span class="kept">要漲價</span><span class="faded">這種話。</span></p>
+          <span class="scissors">✂</span>
+        </div>
+        <div class="spec-text"><span class="spec-no">02</span><h3>斷章取義</h3><p>剪掉前後文，一句話的意思就能完全相反。</p><p class="how">找完整影片、逐字稿或原始文件。</p></div>
+      </article>
+
+      <article class="spec">
+        <div class="spec-demo demo-ai" aria-hidden="true">
+          <div class="sign">營業時<span class="glitch">閒</span> 9:00–21:00</div>
+          <div class="hand"><i></i><i></i><i></i><i></i><i></i><i class="extra"></i></div>
+        </div>
+        <div class="spec-text"><span class="spec-no">03</span><h3>AI 生成與變造</h3><p>招牌字怪怪的、手指數不對、光影方向不一，都是線索。</p><p class="how">比起找破綻，更重要的是找到原始發布者。</p></div>
+      </article>
+
+      <article class="spec">
+        <div class="spec-demo demo-url" aria-hidden="true">
+          <div class="urlbar"><span class="lock">⚠</span>https://www.<mark>gov-tw.net</mark>/refund</div>
+          <div class="urlbar ok"><span class="lock">✓</span>https://www.<b>gov.tw</b>/…</div>
+        </div>
+        <div class="spec-text"><span class="spec-no">04</span><h3>偽冒官方或品牌</h3><p>「帳戶異常」「補助快領」，引你點連結、輸入個資或付款。</p><p class="how">一個字一個字看網址；不確定就撥 165 或官方客服。</p></div>
+      </article>
+
+      <article class="spec">
+        <div class="spec-demo demo-expert" aria-hidden="true">
+          <p><span class="ring-word">某</span><span class="ring-word">知名</span>醫師表示：<br>「每天喝這個，<span class="ring-word">癌細胞全消失</span>」</p>
+          <span class="scribble">叫什麼名字？</span>
+        </div>
+        <div class="spec-text"><span class="spec-no">05</span><h3>假專家、假研究</h3><p>「醫師說」「研究證實」，卻找不到這位醫師或這篇研究。</p><p class="how">搜尋人名和研究出處，看主管機關怎麼說。</p></div>
+      </article>
+
+      <article class="spec">
+        <div class="spec-demo demo-shout" aria-hidden="true">
+          <p class="shout"><span>震驚</span><span>‼</span><span>99% 的人</span><span>都不知道</span><span>看完</span><span>馬上轉</span></p>
+        </div>
+        <div class="spec-text"><span class="spec-no">06</span><h3>情緒標題</h3><p>用驚嚇、憤怒和時限逼你行動。</p><p class="how">越急越要停，回到第一個動作。</p></div>
+      </article>
+
     </div>
   </div>
 </section>
 
-<!-- §03 檢查清單 -->
-<section class="section" id="checklist">
-  <div class="wrap cl-grid">
+<!-- ⑤ 轉傳許可證：全部打勾才會蓋章 -->
+<section class="section" id="permit">
+  <div class="wrap permit-grid">
     <div>
-      <div class="sec-num" style="width:max-content;margin-bottom:24px">§ 03</div>
-      <h2 class="big">轉傳前檢查清單</h2>
-      <p>六個問題，能打勾的越多越安心。勾選只存在你的瀏覽器畫面上，本站不會記錄。</p>
-      <figure class="guide guide-side">
-        <div class="portrait small" data-mono="查"><picture><source type="image/webp" srcset="assets/chars/cha.webp"><img src="assets/chars/cha.png" alt="" width="768" height="1152" loading="lazy" onerror="this.hidden=true"></picture></div>
-        <figcaption class="bubble"><b>阿查</b><p>有一題打不了勾，就先別轉。不轉傳，也是一種選擇。</p></figcaption>
-      </figure>
+      <div class="kicker">轉傳許可證</div>
+      <h2 class="display sm">六個勾，<br>換一個章。</h2>
+      <p class="lead">每一題都能打勾，才蓋得到「可以轉」。有一題打不了勾，就先別轉；不轉傳，也是一種選擇。勾選只在你的畫面上，本站不會記錄。</p>
     </div>
-    <form class="checklist" onsubmit="return false" aria-label="轉傳前檢查清單">
+    <form class="permit" onsubmit="return false" aria-label="轉傳前檢查清單">
+      <div class="permit-head"><span>轉傳許可證</span><span class="mono">No. 000003</span></div>
       <label><input type="checkbox"><span>我知道這則訊息最早是誰發的</span></label>
       <label><input type="checkbox"><span>我看過原始出處，不只是截圖或轉述</span></label>
       <label><input type="checkbox"><span>日期和地點都對得上</span></label>
       <label><input type="checkbox"><span>至少還有一個獨立的來源這樣說</span></label>
       <label><input type="checkbox"><span>它沒有要我急著轉傳、匯款或輸入個資</span></label>
       <label><input type="checkbox"><span>我查過查核單位有沒有寫過這一題</span></label>
-      <p class="tally" aria-hidden="true">已勾選 <span class="count"></span> / 6</p>
-      <button class="btn ghost" type="reset">清除重來</button>
+      <div class="permit-foot">
+        <p class="tally">已勾選 <span class="count" aria-hidden="true"></span> / 6</p>
+        <button class="reset" type="reset">清除重來</button>
+      </div>
+      <div class="stamp stamp-no" aria-hidden="true"><span>先別轉</span><small>NOT YET</small></div>
+      <div class="stamp stamp-ok" aria-hidden="true"><span>可以轉</span><small>CHECKED</small></div>
     </form>
   </div>
 </section>
 
-<!-- §04 教家人的三個問題 -->
-<section class="section ink" id="family">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">§ 04</div>
-      <div>
-        <h2>教家人的三個問題</h2>
-        <p>長輩傳來可疑訊息，比起說「這是假的」，不如一起問這三個問題。</p>
-      </div>
-    </div>
-    <ol class="questions">
-      <li><span>「這是誰說的？」</span></li>
-      <li><span>「原本的出處在哪裡？」</span></li>
-      <li><span>「它急著要你做什麼？」</span></li>
-    </ol>
-    <div class="family-guide">
-      <figure class="guide guide-side">
-        <div class="portrait small" data-mono="比"><picture><source type="image/webp" srcset="assets/chars/bi.webp"><img src="assets/chars/bi.png" alt="" width="768" height="1152" loading="lazy" onerror="this.hidden=true"></picture></div>
-        <figcaption class="bubble"><b>比比</b><p>不用吵贏，一起查就好。問題問對了，答案通常會自己出現。</p></figcaption>
-      </figure>
+<!-- ⑥ 教家人的三個問題：跑馬燈 -->
+<section class="family" id="family" aria-labelledby="family-h">
+  <div class="wrap family-head">
+    <div class="kicker">教家人的三個問題</div>
+    <h2 id="family-h">長輩傳來可疑訊息，比起說「這是假的」，不如一起問：</h2>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>這是誰說的？</span><i>✳</i><span>原本的出處在哪裡？</span><i>✳</i><span>它急著要你做什麼？</span><i>✳</i>
+      <span>這是誰說的？</span><i>✳</i><span>原本的出處在哪裡？</span><i>✳</i><span>它急著要你做什麼？</span><i>✳</i>
     </div>
   </div>
+  <ol class="sr-only"><li>這是誰說的？</li><li>原本的出處在哪裡？</li><li>它急著要你做什麼？</li></ol>
+  <p class="wrap family-foot">不用吵贏，一起查就好。問題問對了，答案通常會自己出現。</p>
 </section>
 
-<!-- §05 去哪裡查 -->
+<!-- ⑦ 去哪裡查 -->
 <section class="section" id="where">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">§ 05</div>
-      <div>
-        <h2>可以去哪裡查</h2>
-        <p>以下是公開、免費的查證管道。本站與這些單位都沒有合作關係，排列順序不代表推薦程度。</p>
-      </div>
+      <div class="kicker">去哪裡查</div>
+      <h2>公開、免費的查證管道。</h2>
+      <p class="sub">本站與以下單位都沒有合作關係，排列順序不代表推薦程度。查核單位也可能出錯、也會更正，多看幾家，自己判斷。</p>
     </div>
     <div class="where">
-      <div>
+      <div class="where-col">
         <h3>查核資料庫</h3>
-        <ul>
-          <li><a href="https://tfc-taiwan.org.tw/" target="_blank" rel="noopener">台灣事實查核中心</a><span>長篇查核報告</span></li>
-          <li><a href="https://www.mygopen.com/" target="_blank" rel="noopener">MyGoPen</a><span>LINE 謠言與詐騙闢謠</span></li>
-          <li><a href="https://cofacts.tw/" target="_blank" rel="noopener">Cofacts 真的假的</a><span>可在 LINE 直接轉傳查詢</span></li>
-          <li><a href="https://factcheck.afp.com/" target="_blank" rel="noopener">法新社事實查核</a><span>國際與中文查核</span></li>
-        </ul>
+        <a href="https://tfc-taiwan.org.tw/" target="_blank" rel="noopener"><b>台灣事實查核中心</b><span>長篇查核報告</span></a>
+        <a href="https://www.mygopen.com/" target="_blank" rel="noopener"><b>MyGoPen</b><span>LINE 謠言與詐騙闢謠</span></a>
+        <a href="https://cofacts.tw/" target="_blank" rel="noopener"><b>Cofacts 真的假的</b><span>可在 LINE 直接轉傳查詢</span></a>
+        <a href="https://factcheck.afp.com/" target="_blank" rel="noopener"><b>法新社事實查核</b><span>國際與中文查核</span></a>
       </div>
-      <div>
+      <div class="where-col">
         <h3>以圖搜圖</h3>
-        <ul>
-          <li><a href="https://lens.google/" target="_blank" rel="noopener">Google 智慧鏡頭</a><span>手機拍照或上傳圖片搜尋</span></li>
-          <li><a href="https://tineye.com/" target="_blank" rel="noopener">TinEye</a><span>依時間排序找最早的版本</span></li>
-        </ul>
+        <a href="https://lens.google/" target="_blank" rel="noopener"><b>Google 智慧鏡頭</b><span>拍照或上傳圖片搜尋</span></a>
+        <a href="https://tineye.com/" target="_blank" rel="noopener"><b>TinEye</b><span>依時間排序，找最早的版本</span></a>
       </div>
-      <div>
+      <div class="where-col">
         <h3>詐騙</h3>
-        <ul>
-          <li><a href="tel:165">撥打 165</a><span>反詐騙諮詢專線</span></li>
-          <li><a href="https://165.npa.gov.tw/" target="_blank" rel="noopener">165 全民防騙網</a><span>最新詐騙手法與查詢</span></li>
-        </ul>
+        <a href="tel:165" class="big-call"><b>165</b><span>反詐騙諮詢專線，直接撥打</span></a>
+        <a href="https://165.npa.gov.tw/" target="_blank" rel="noopener"><b>165 全民防騙網</b><span>最新詐騙手法與查詢</span></a>
       </div>
     </div>
-    <figure class="guide guide-side guide-right">
-      <div class="portrait small" data-mono="溯"><picture><source type="image/webp" srcset="assets/chars/su.webp"><img src="assets/chars/su.png" alt="" width="768" height="1152" loading="lazy" onerror="this.hidden=true"></picture></div>
-      <figcaption class="bubble"><b>小溯</b><p>查核單位也可能出錯，也會更正。多看幾家，自己判斷。</p></figcaption>
-    </figure>
   </div>
 </section>
 
-<!-- §06 關於本站 -->
+<!-- ⑧ 關於本站 -->
 <section class="section tint" id="about">
   <div class="wrap about">
     <div>
-      <div class="sec-num" style="width:max-content;margin-bottom:24px">§ 06</div>
-      <h2 class="big">關於本站</h2>
+      <div class="kicker">關於本站</div>
+      <h2 class="about-h">不站隊，<br>只提醒。</h2>
     </div>
     <div class="about-body">
-      <h3>這個網站做什麼</h3>
-      <p>持平是一個媒體識讀的提醒頁。我們不替任何訊息判斷真假，也不站在任何政黨或立場那一邊，只想讓更多人養成「轉傳之前先查一下」的習慣。</p>
-
-      <h3 id="characters">關於角色插圖</h3>
-      <p>小停、阿查、比比、小溯是本站原創角色，插圖以 AI 工具（ComfyUI）生成。是的，這本身也是一個提醒：逼真的圖片現在很容易做出來，看到圖也要先查。</p>
+      <p>持平是一個媒體識讀的提醒頁。我們不替任何訊息判斷真假，也不站在任何政黨或立場那一邊；頁面刻意只用墨、紙、朱三種顏色，避開台灣的政黨色。</p>
 
       <h3 id="ads">廣告</h3>
       <p>本站透過第三方廣告聯播網顯示廣告來維持營運。廣告一律標示「廣告」，內容由聯播網投放，不代表本站立場。我們在廣告後台封鎖政治、選舉類廣告；如果仍看到這類廣告，歡迎<a href="https://github.com/stwater20/fact/issues/new?template=correction.yml" target="_blank" rel="noopener">回報</a>。</p>
 
       <h3 id="privacy">隱私權</h3>
       <ul>
-        <li>本站是靜態網頁，沒有會員系統，不要求你留下任何個人資料；檢查清單的勾選不會被記錄。</li>
+        <li>本站是靜態網頁，沒有會員系統，不要求你留下任何個人資料；三秒實驗和轉傳許可證都只在你的瀏覽器裡運作，不會被記錄。</li>
         <li>廣告聯播網（例如 Google AdSense）可能使用 Cookie 等技術投放與統計廣告，說明見 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 廣告政策</a>。你可以到 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 廣告設定</a>或 <a href="https://optout.aboutads.info" target="_blank" rel="noopener">aboutads.info</a> 關閉個人化廣告，或在瀏覽器封鎖第三方 Cookie。</li>
         <li>字型由 Google Fonts 提供；網站由 GitHub Pages 託管、經 Cloudflare 傳送，這些服務可能為了安全與維運保留連線紀錄。</li>
         <li>本頁的每一次修改都留在<a href="https://github.com/stwater20/fact/commits/main" target="_blank" rel="noopener">公開的修訂紀錄</a>中。</li>
@@ -259,9 +282,10 @@
 
 <footer class="footer">
   <div class="wrap">
-    <div class="wordmark">持平<small>LEVEL · 轉傳之前，先停三秒</small></div>
+    <p class="footer-line"><span>轉傳之前，</span><span><em>先停三秒</em>。</span></p>
     <div class="bottom">
-      <span>本站原創內容與角色採 CC BY-SA 4.0 · 程式碼採 MIT</span>
+      <span class="wordmark">持平 <small>LEVEL</small></span>
+      <span>本站原創內容採 CC BY-SA 4.0 · 程式碼採 MIT</span>
       <span><a href="https://github.com/stwater20/fact" target="_blank" rel="noopener">原始碼</a> · <a href="https://github.com/stwater20/fact/issues/new?template=correction.yml" target="_blank" rel="noopener">回報錯誤</a> · <a href="#privacy">隱私權</a></span>
     </div>
   </div>

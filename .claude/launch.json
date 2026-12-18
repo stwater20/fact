@@ -4,8 +4,12 @@
     {
       "name": "site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "site"],
-      "port": 8765
+      "runtimeArgs": ["-m", "http.server", "8781", "--bind", "127.0.0.1", "--directory", "site"],
+      "port": 8781
+    },
+    {
+      "name": "site-attach",
+      "url": "http://127.0.0.1:8782"
     }
   ]
 }

@@ -26,7 +26,6 @@ site/                 靜態網站（GitHub Pages 直接部署這個資料夾）
   assets/app.js       三秒實驗與捲動效果（約 100 行，不收集資料）
 .github/workflows/    推送到 main 就部署
 .github/ISSUE_TEMPLATE 回報錯誤（含看到政治類廣告）
-docs/                 早期的競品研究（已封存）
 ```
 
 沒有建置步驟，也沒有 npm 相依套件。

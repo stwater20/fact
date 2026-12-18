@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 方法論與選題原則
-    url: https://fact.sectools.tw/method.html#selection
-    about: 回報前，可以先看看我們如何決定查哪些題目。
+  - name: 想查證一則可疑訊息？
+    url: https://fact.sectools.tw/#forward
+    about: 持平只做索引，不受理查證。請把訊息轉給 Cofacts、MyGoPen 或台灣事實查核中心。
+  - name: 收錄規則
+    url: https://fact.sectools.tw/rules.html
+    about: 本站收錄哪些來源、怎麼顯示標籤、怎麼分組。

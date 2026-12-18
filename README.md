@@ -1,25 +1,24 @@
-# 持平 LEVEL — 不站隊，只站證據
+# 持平 LEVEL — 台灣事實查核索引
 
 網站：https://fact.sectools.tw
 
-台灣的事實查核平台：把各家查核**並排比較、交叉比對**，並公開**選題帳本**與**每一次修訂**。
+貼上收到的訊息，一次查看台灣各家事實查核單位是否查過。持平只做索引：
+不自己查核、不替任何單位下評等、不換算各家標籤、不判斷各家結論是否一致。
 
-- 競品分析與定位：[`docs/competitive-analysis.md`](docs/competitive-analysis.md)
-- 方法論：[`site/method.html`](site/method.html)
+- 收錄規則：[`site/rules.html`](site/rules.html)
 
 ## 專案結構
 
 ```
 site/                  靜態網站（GitHub Pages 直接部署這個資料夾）
-  index.html           首頁：各家查核彙整、交叉比對、評等量尺、選題帳本
-  method.html          方法論：流程、判準、證據階梯、雙審、更正政策
-  about.html           為什麼是持平：競品分析（公開版）
-  example.html         查核報告範本（示範稿）
-  assets/              樣式、前端程式、favicon
-  data/feed.json       彙整資料（由 GitHub Actions 自動產生並提交）
-scripts/fetch_feeds.py 資料抓取與正規化（只用 Python 標準函式庫）
+  index.html           首頁：查詢、最新查核、可能是同一則訊息
+  rules.html           收錄規則
+  about.html           關於：誰在維運、資金、隱私
+  assets/              樣式、前端程式、favicon（只用系統字，不載入第三方資源）
+  data/feed.json       索引資料（由 GitHub Actions 自動產生並提交）
+scripts/fetch_feeds.py 資料抓取（只用 Python 標準函式庫）
 .github/workflows/     每 3 小時更新資料並部署
-.github/ISSUE_TEMPLATE 回報可疑訊息、申請更正（＝公開的選題帳本）
+.github/ISSUE_TEMPLATE 更正或移除申請
 ```
 
 沒有建置步驟，也沒有任何 npm 相依套件。
@@ -43,7 +42,7 @@ python3 -m http.server 8765 --directory site
 | 台灣事實查核中心 | RSS `/fact-check-reports/feed/` | 啟用 |
 | MyGoPen | Blogger RSS | 啟用 |
 | Cofacts 真的假的 | GraphQL API（CC BY-SA 4.0） | 設定 `COFACTS_APP_ID` 後啟用 |
-| 法新社中文查核＋TFC 正式評等 | Google Fact Check Tools API | 設定 `GOOGLE_FACTCHECK_API_KEY` 後啟用 |
+| 法新社中文查核＋TFC 自己標示的 ClaimReview 標籤 | Google Fact Check Tools API | 設定 `GOOGLE_FACTCHECK_API_KEY` 後啟用 |
 
 選用的金鑰放在 GitHub → Settings → Secrets and variables → Actions。
 
@@ -51,6 +50,9 @@ python3 -m http.server 8765 --directory site
 - Google Fact Check Tools API 金鑰：在 Google Cloud Console 啟用 “Fact Check Tools API” 後建立 API 金鑰。
 
 RSS 只提供最新數十篇，所以由本站自行累積存檔（保留 180 天），每次資料變動都會成為一筆公開的 Git 提交。
+
+資料格式：每則查核只有 `id`、`source`、`title`、`original_title`、`url`、`date`、`label`。
+`label` 是該單位自己標示的標籤；原文沒有標籤時為 `null`，本站不推定。
 
 ## 部署
 
@@ -96,5 +98,5 @@ GitHub Pages 的來源設為 **GitHub Actions**。`main` 分支有推送時，�
 ## 授權
 
 - 程式碼：MIT
-- 本站原創內容：CC BY-SA 4.0
-- 彙整內容：著作權屬各原單位，本站只引用標題與連結；Cofacts 資料依 CC BY-SA 4.0 標示出處。
+- 本站文字：CC BY-SA 4.0
+- 收錄內容：著作權屬各原單位，本站只引用標題與連結；Cofacts 資料依 CC BY-SA 4.0 標示出處。

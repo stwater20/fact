@@ -3,284 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>持平 LEVEL｜不站隊，只站證據 — 台灣事實查核</title>
-<meta name="description" content="持平 LEVEL 把台灣各家事實查核並排比較、交叉比對，並公開選題帳本與每一次修訂。無廣告、無追蹤、開放資料。">
-<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#13120f" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>持平 LEVEL｜這則訊息，有人查過嗎？</title>
+<meta name="description" content="貼上你收到的訊息，一次查看台灣各家事實查核單位是否查過。只列標題與連結，點擊回原站閱讀。無廣告、無追蹤。">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141317" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="持平 LEVEL｜不站隊，只站證據">
-<meta property="og:description" content="台灣各家事實查核，一次並排；選題與修訂，全部公開。">
+<meta property="og:title" content="持平 LEVEL｜這則訊息，有人查過嗎？">
+<meta property="og:description" content="貼上訊息，一次查看台灣各家查核單位是否查過。">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://fact.sectools.tw/">
 <link rel="canonical" href="https://fact.sectools.tw/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@700;900&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="alternate" type="application/json" href="data/feed.json" title="持平 LEVEL 開放資料">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
 
-<!-- 評等符號（形狀＋文字，不依賴顏色）-->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <clipPath id="vclip"><circle cx="10" cy="10" r="7.2"/></clipPath>
-  </defs>
-  <symbol id="v-accurate" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="currentColor"/><path d="M6.1 10.3l2.6 2.6 5.2-5.4" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="v-mixed" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.1a7.9 7.9 0 0 1 0 15.8z" fill="currentColor"/></symbol>
-  <symbol id="v-misleading" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.9" fill="none" stroke="currentColor" stroke-width="1.6"/><g clip-path="url(#vclip)" stroke="currentColor" stroke-width="1.5"><path d="M-2 8 8-2M-2 12 12-2M-2 16 16-2M0 18 18 0M4 18 18 4M8 18 18 8M12 18 18 12M16 18 18 16"/></g></symbol>
-  <symbol id="v-false" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="currentColor"/><path d="M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4" stroke="var(--paper)" stroke-width="2.1" stroke-linecap="round"/></symbol>
-  <symbol id="v-unproven" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.6 2.1"/><path d="M7.9 8.1a2.2 2.2 0 1 1 3 2.05c-.6.25-.9.7-.9 1.3v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.3" r="1" fill="currentColor"/></symbol>
-  <symbol id="v-unrated" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.9" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".55"/><path d="M6.5 10h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></symbol>
-</svg>
-
-<div class="ticker">
-  <div class="wrap">
-    <span class="live" id="tick-date">台灣事實查核</span>
-    <span class="pledges"><span>無廣告</span><span>無追蹤</span><span>不收平台、政黨、政府資金</span><span>開放原始碼</span></span>
-  </div>
-</div>
-
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="./" aria-label="持平 LEVEL 首頁">
-      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="var(--ink)"/><rect x="5.5" y="14" width="29" height="12" rx="6" fill="none" stroke="var(--paper)" stroke-width="1.6"/><path d="M15.2 10.5v19M24.8 10.5v19" stroke="var(--paper)" stroke-width="1.2"/><ellipse cx="20" cy="20" rx="3.9" ry="3.1" fill="var(--zhu)"/></svg>
-      <span><span class="zh">持平</span><span class="en" style="display:block">LEVEL</span></span>
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="var(--ink)"/><rect x="5.5" y="14" width="29" height="12" rx="6" fill="none" stroke="var(--paper)" stroke-width="1.6"/><path d="M15.2 10.5v19M24.8 10.5v19" stroke="var(--paper)" stroke-width="1.2"/><ellipse cx="20" cy="20" rx="3.9" ry="3.1" fill="var(--accent)"/></svg>
+      <span><b>持平</b><small>LEVEL</small></span>
     </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav">選單</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">選單</button>
     <nav class="nav" id="nav" aria-label="主選單">
-      <a href="#radar">今日查核</a>
-      <a href="#cross">交叉比對</a>
-      <a href="method.html">方法論</a>
-      <a href="about.html">為什麼是持平</a>
-      <a href="example.html">查核範本</a>
-      <a class="cta" href="https://github.com/stwater20/fact/issues/new?template=claim.yml" target="_blank" rel="noopener">回報可疑訊息</a>
+      <a href="./" aria-current="page">查詢</a>
+      <a href="#latest">最新查核</a>
+      <a href="rules.html">收錄規則</a>
+      <a href="about.html">關於</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-<section class="hero">
-  <div class="wrap grid">
-    <div>
-      <div class="eyebrow">台灣事實查核 · 開放 · 透明 · 可驗證</div>
-      <h1><span class="line">不站隊，</span><span class="line">只站<em>證據</em>。</span></h1>
-      <p class="lede">持平把台灣各家查核<strong>並排比較、交叉比對</strong>，並公開我們的<strong>選題帳本</strong>與<strong>每一次修訂</strong>。你不必相信我們，因為每一步都攤開給你檢查。</p>
-      <div class="btns">
-        <a class="btn solid" href="#radar">看今日查核 <span class="arr">→</span></a>
-        <a class="btn ghost" href="method.html">我們怎麼查</a>
-      </div>
-    </div>
+<section class="lookup" id="lookup" aria-labelledby="lookup-h">
+  <div class="wrap">
+    <h1 id="lookup-h">這則訊息，有人查過嗎？</h1>
+    <p class="lede">把 LINE、臉書或任何地方收到的訊息貼進來，我們會在台灣各家事實查核單位的報告裡，找出標題相近的查核。結論請以原單位的全文為準。</p>
 
-    <figure class="level-figure">
-      <svg class="level-svg" viewBox="0 0 560 230" role="img" aria-labelledby="lv-t">
-        <title id="lv-t">水平儀：氣泡停在正中央，象徵選題不偏向任何一方</title>
-        <!-- 尺身 -->
-        <rect x="6" y="62" width="548" height="104" rx="14" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="2"/>
-        <!-- 尺規刻度 -->
-        <g stroke="var(--ink)" stroke-width="1">
-          <path d="M30 166v-14M58 166v-8M86 166v-8M114 166v-14M142 166v-8M170 166v-8M198 166v-14M226 166v-8M254 166v-8M282 166v-18M310 166v-8M338 166v-8M366 166v-14M394 166v-8M422 166v-8M450 166v-14M478 166v-8M506 166v-8M534 166v-14"/>
-        </g>
-        <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--mute)" text-anchor="middle">
-          <text x="30" y="188">30</text><text x="114" y="188">20</text><text x="198" y="188">10</text><text x="280" y="188" fill="var(--zhu)">0</text><text x="366" y="188">10</text><text x="450" y="188">20</text><text x="534" y="188">30</text>
-        </g>
-        <!-- 玻璃管 -->
-        <rect x="120" y="86" width="320" height="48" rx="24" fill="var(--glass)" stroke="var(--ink)" stroke-width="2"/>
-        <rect x="132" y="92" width="296" height="8" rx="4" fill="var(--paper)" opacity=".55"/>
-        <!-- 中線 -->
-        <g class="tick-c" stroke="var(--zhu)" stroke-width="2"><path d="M246 80v60M314 80v60"/></g>
-        <!-- 氣泡 -->
-        <g class="bubble">
-          <ellipse cx="280" cy="110" rx="28" ry="15" fill="var(--ink)"/>
-          <ellipse cx="271" cy="104" rx="11" ry="4" fill="var(--paper)" opacity=".35"/>
-        </g>
-        <!-- 螺絲 -->
-        <g fill="none" stroke="var(--ink)" stroke-width="1.5"><circle cx="48" cy="104" r="9"/><circle cx="512" cy="104" r="9"/></g>
-        <path d="M43 104h10M507 104h10" stroke="var(--ink)" stroke-width="1.5"/>
-        <text x="280" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="3" fill="var(--mute)">SELECTION · BALANCE</text>
-      </svg>
-      <figcaption>
-        <div><b>選題水平儀</b><span>每季公開被查核對象的政治分布</span></div>
-        <div style="text-align:right"><b>偏離中線？</b><span>就公開說明原因</span></div>
-      </figcaption>
-    </figure>
+    <form class="qbox" id="qform" role="search" action="#" novalidate>
+      <label class="sr-only" for="q">貼上訊息內容或關鍵字</label>
+      <textarea id="q" name="q" rows="4" maxlength="4000" placeholder="例：「蝦皮偵測到您的帳戶異常，請點擊以下連結……」" autocomplete="off" spellcheck="false"></textarea>
+      <div class="qbar">
+        <span class="hint">只在你的瀏覽器裡比對，不會送出你貼上的內容。</span>
+        <button class="btn solid" type="submit">查詢</button>
+      </div>
+    </form>
+    <div class="samples" id="samples"><span>試試：</span></div>
+
+    <div class="results" id="results" hidden aria-live="polite">
+      <div class="res-head">
+        <h2 id="res-title">查詢結果</h2>
+        <div>
+          <button class="btn ghost small" type="button" id="share">複製分享連結</button><span class="copied" id="copied" role="status"></span>
+        </div>
+      </div>
+      <div class="list" id="res-list"></div>
+    </div>
   </div>
 </section>
 
-<div class="stats" aria-live="polite">
-  <div class="wrap">
-    <div class="stat"><div class="n" id="st-total">—</div><div class="l">近 30 日彙整查核</div></div>
-    <div class="stat"><div class="n" id="st-src">—</div><div class="l">收錄查核單位</div></div>
-    <div class="stat"><div class="n" id="st-cross">—</div><div class="l">多家同題・交叉比對</div></div>
-    <div class="stat"><div class="n" id="st-upd">—</div><div class="l">資料最後更新（台北時間）</div></div>
-  </div>
+<div class="wrap">
+  <p class="facts" id="facts" aria-live="polite">資料載入中…</p>
 </div>
 
-<!-- §01 今日查核雷達 -->
-<section class="section" id="radar">
+<section class="section" id="latest" aria-labelledby="latest-h">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">§ 01</div>
-      <div>
-        <h2>各家查核，一次並排</h2>
-        <p>台灣查核單位的最新結論，換算成同一把量尺，並保留原文標籤。我們不改寫別人的結論，只讓你能放在一起比較。</p>
-      </div>
-      <div class="aside">每 3 小時自動更新<br>只收標題與連結，點擊回原站讀全文</div>
+      <h2 id="latest-h">最新查核</h2>
+      <p>各單位最新發布的查核，依時間排列。標籤是各單位自己的用語，我們不換算、不改寫。</p>
     </div>
-
-    <div class="dist">
-      <div>
-        <div class="eyebrow" style="margin-bottom:16px">各家評等分布 · 收錄期間 <span id="range">—</span></div>
-        <div class="dist-rows" id="dist"></div>
-        <details class="table-view">
-          <summary>以表格檢視數據</summary>
-          <div style="overflow-x:auto"><table class="tbl" id="dist-table"></table></div>
-        </details>
-      </div>
-      <div>
-        <div class="eyebrow" style="margin-bottom:16px">圖例</div>
-        <div class="legend" id="legend"></div>
-        <p style="font-size:13px;color:var(--mute);margin-top:20px;line-height:1.7">
-          <span class="inf" style="font:500 10.5px var(--mono);border:1px dashed var(--mute);padding:2px 5px;border-radius:3px">推定</span>
-          ＝原文沒有附評等標籤，依標題關鍵字推定，一律以原文為準。<a href="method.html#aggregate">推定規則</a>
-        </p>
-      </div>
-    </div>
-
-    <div class="filters" role="search">
-      <div class="group" id="f-verdict" aria-label="依評等篩選"><span class="eyebrow">評等</span></div>
-      <div class="group">
-        <label class="sr-only" for="f-source">來源</label>
-        <select class="sel" id="f-source"><option value="all">全部來源</option></select>
-        <label class="sr-only" for="f-topic">主題</label>
-        <select class="sel" id="f-topic"><option value="all">全部主題</option></select>
-      </div>
-      <label class="search"><span class="mono" aria-hidden="true" style="color:var(--mute)">⌕</span><span class="sr-only">搜尋</span><input id="f-q" type="search" placeholder="搜尋關鍵字，例如：疫苗、AI、詐騙"></label>
-    </div>
-
-    <div class="cards" id="cards" aria-live="polite"><div class="empty">資料載入中…</div></div>
-    <div class="more"><button class="btn ghost" id="more" hidden>載入更多</button></div>
+    <div class="toolbar" id="src-filter" role="group" aria-label="依來源篩選"></div>
+    <div class="list" id="latest-list"><div class="empty">資料載入中…</div></div>
+    <div class="more"><button class="btn ghost" type="button" id="more" hidden>載入更多</button></div>
   </div>
 </section>
 
-<!-- §02 交叉比對 -->
-<section class="section tint" id="cross">
+<section class="section" id="same" aria-labelledby="same-h">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">§ 02</div>
-      <div>
-        <h2>同一則謠言，各家怎麼說？</h2>
-        <p>不同查核單位查了同一則訊息時，我們自動把它們歸成一組，標出結論是否一致。<strong>分歧</strong>不代表有人錯，而是提醒你：這題值得多讀幾篇。</p>
-      </div>
-      <div class="aside">以標題相似度自動歸組<br>近 21 日內、至少兩家</div>
+      <h2 id="same-h">可能是同一則訊息</h2>
+      <p>兩家以上的單位查了標題相近的題目時，列在一起方便你多看幾篇。分組由程式依標題自動比對，可能有誤；我們<strong>不判斷</strong>各家結論是否相同。</p>
     </div>
-    <div id="clusters"><div class="empty">資料載入中…</div></div>
+    <div id="groups"><div class="empty">資料載入中…</div></div>
   </div>
 </section>
 
-<!-- §03 評等量尺 -->
-<section class="section" id="scale">
+<section class="section" id="forward" aria-labelledby="forward-h">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">§ 03</div>
-      <div>
-        <h2>五個刻度，一套標準</h2>
-        <p>每個評等都有書面判準。評等符號同時用形狀、明度與文字區分，色盲與黑白列印也讀得懂；我們刻意<strong>不使用藍、綠、白、黃</strong>，不讓顏色替任何政黨說話。</p>
-      </div>
+      <h2 id="forward-h">沒查到？交給查核單位</h2>
+      <p>持平只做索引，不自己查核。找不到相關報告時，可以把訊息轉給這些單位，他們都有公開的查證管道。</p>
     </div>
-    <div class="ruler">
-      <div class="rung"><svg class="vi" aria-hidden="true"><use href="#v-accurate"/></svg><h3>正確</h3><div class="en">Accurate</div><p>主張與可取得的最佳證據相符，沒有遺漏會改變結論的重要脈絡。</p><div class="rule-txt">判準：至少一項 A 級證據直接支持，且無相反的同級證據。</div></div>
-      <div class="rung"><svg class="vi" aria-hidden="true"><use href="#v-mixed"/></svg><h3>部分正確</h3><div class="en">Mixed</div><p>主張包含正確與錯誤的部分，或數字、時間、範圍有實質誤差。</p><div class="rule-txt">判準：可拆出的子主張中，正確與錯誤並存。</div></div>
-      <div class="rung"><svg class="vi" aria-hidden="true"><use href="#v-misleading"/></svg><h3>誤導</h3><div class="en">Misleading</div><p>個別事實或許為真，但經過剪裁、拼接、缺乏脈絡，整體會讓人得出錯誤印象。</p><div class="rule-txt">判準：補上被省略的脈絡後，一般讀者的結論會改變。</div></div>
-      <div class="rung"><svg class="vi false" aria-hidden="true"><use href="#v-false"/></svg><h3 class="false">錯誤</h3><div class="en">False</div><p>主張與證據明確矛盾，或內容為捏造、變造、AI 生成卻冒充真實。</p><div class="rule-txt">判準：有 A／B 級證據直接反駁，或可證明來源偽造。</div></div>
-      <div class="rung"><svg class="vi" aria-hidden="true"><use href="#v-unproven"/></svg><h3>證據不足</h3><div class="en">Unproven</div><p>目前沒有足夠的公開證據支持或否定。我們寧可誠實說「查不到」，也不硬下結論。</p><div class="rule-txt">判準：窮盡公開資料與詢問後，仍無 C 級以上證據。</div></div>
+    <div class="forward">
+      <a href="https://cofacts.tw/" target="_blank" rel="noopener noreferrer"><b>Cofacts 真的假的 ↗</b><span>g0v 社群的協作查證，可透過 LINE 機器人轉傳訊息。</span></a>
+      <a href="https://www.mygopen.com/" target="_blank" rel="noopener noreferrer"><b>MyGoPen ↗</b><span>可透過 LINE 官方帳號詢問可疑訊息。</span></a>
+      <a href="https://tfc-taiwan.org.tw/" target="_blank" rel="noopener noreferrer"><b>台灣事實查核中心 ↗</b><span>可在官網搜尋既有報告或回報可疑訊息。</span></a>
     </div>
-    <p class="scale-note"><svg class="vi" aria-hidden="true"><use href="#v-unrated"/></svg> 「未評等」只用在彙整他家資料時：原文是事實釐清、專家說明，或沒有附評等。</p>
-  </div>
-</section>
-
-<!-- §04 八項設計 -->
-<section class="section tint" id="why">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">§ 04</div>
-      <div>
-        <h2>公正，要做成看得見的制度</h2>
-        <p>每一家查核都說自己中立。我們不喊口號，而是把可能出現偏誤的每個環節，都設計成公開、可以檢驗的流程。</p>
-      </div>
-      <div class="aside"><a href="about.html">完整競品分析 →</a></div>
-    </div>
-    <div class="pledges-grid">
-      <article class="pledge"><div class="no">01</div><h3>選題帳本</h3><p>每一則進件都公開，入選與落選都附理由。每季統計被查核對象的政治分布。</p><span class="vs">其他查核：只公開「查了什麼」</span></article>
-      <article class="pledge"><div class="no">02</div><h3>統一量尺，原文並陳</h3><p>五級評等皆有書面判準；彙整他家結果時保留原文標籤，絕不改寫。</p><span class="vs">其他查核：各家標籤無法互相比較</span></article>
-      <article class="pledge"><div class="no">03</div><h3>交叉比對</h3><p>多家查核同一則謠言時自動歸組，結論一致或分歧都攤開來看。</p><span class="vs">目前沒有其他人在做</span></article>
-      <article class="pledge"><div class="no">04</div><h3>證據階梯</h3><p>每項證據都標上等級，從一手資料、官方紀錄到匿名說法，一眼看出證據有多硬。</p><span class="vs">其他查核：多半只附連結</span></article>
-      <article class="pledge"><div class="no">05</div><h3>最強反方論點</h3><p>每篇查核都要寫出對我們結論最有力的質疑，以及我們如何回應。</p><span class="vs">避免「只挑對自己有利的證據」</span></article>
-      <article class="pledge"><div class="no">06</div><h3>跨立場雙審</h3><p>政治傾向不同的兩位審稿人都同意才發布，借鏡社群筆記的跨立場共識機制。</p><span class="vs">其他查核：單一編輯台審核</span></article>
-      <article class="pledge"><div class="no">07</div><h3>修訂全都留痕</h3><p>網站本身就是 Git 倉庫，每一次修改都留有公開的前後對照紀錄。</p><span class="vs">其他查核：多半只寫一行「已更新」</span></article>
-      <article class="pledge"><div class="no">08</div><h3>去藍綠的視覺</h3><p>只用墨色與朱色，評等以形狀辨識，不讓配色暗示立場。</p><span class="vs">細節裡的中立</span></article>
-    </div>
-  </div>
-</section>
-
-<!-- §05 選題帳本 -->
-<section class="section" id="ledger">
-  <div class="wrap ledger">
-    <div>
-      <div class="sec-num" style="width:max-content;margin-bottom:24px">§ 05</div>
-      <p class="big">選題本身就是立場。<br>所以我們連<span style="white-space:nowrap"><span style="color:var(--zhu)">「沒查什麼」</span>都公開。</span></p>
-      <p>每一則民眾回報都會變成公開的 GitHub Issue，任何人都看得到：收到了什麼、我們決定查或不查、理由是什麼。凡是涉及政治人物或政黨的查核，都會計入水平儀；氣泡偏離中線超過一格，我們就在季報中公開說明。</p>
-      <div class="btns" style="margin-top:28px">
-        <a class="btn solid" href="https://github.com/stwater20/fact/issues" target="_blank" rel="noopener">查看所有進件 <span class="arr">↗</span></a>
-        <a class="btn ghost" href="method.html#selection">選題原則</a>
-      </div>
-    </div>
-    <div class="ledger-card">
-      <div class="head"><b>選題帳本</b><span class="eyebrow">格式範例 · 示範資料</span></div>
-      <div style="overflow-x:auto">
-      <table class="tbl">
-        <thead><tr><th>進件</th><th>訊息摘要</th><th>傳播</th><th>決定</th><th>理由</th></tr></thead>
-        <tbody>
-          <tr><td class="mono">#0001</td><td>微波加熱的食物有輻射、會致癌？</td><td class="mono">高</td><td><span class="pill in">入選</span></td><td>健康風險高，可用公開科學資料查證</td></tr>
-          <tr><td class="mono">#0002</td><td>某政治人物私生活傳聞</td><td class="mono">中</td><td><span class="pill">不查</span></td><td>不涉公共利益，無法以公開資料查證</td></tr>
-          <tr><td class="mono">#0003</td><td>某政策補助金額數字</td><td class="mono">高</td><td><span class="pill in">入選</span></td><td>涉及公共政策，有官方資料可比對</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p style="font-size:13px;color:var(--mute);margin:16px 0 0">正式上線後，每一篇自製查核發布時同步記帳；目前帳本 0 篇，示範稿不計入。</p>
-    </div>
-  </div>
-</section>
-
-<!-- §06 差異對照 -->
-<section class="section tint" id="compare">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">§ 06</div>
-      <div>
-        <h2>與現有查核服務的差異</h2>
-        <p>台灣的查核夥伴各有長處，我們的角色是補上「透明度」與「可比較性」這兩塊拼圖。以下依各單位公開資訊整理。</p>
-      </div>
-      <div class="aside">整理日期 2026-12<br><a href="https://github.com/stwater20/fact/issues/new?template=correction.yml" target="_blank" rel="noopener">發現誤植？申請更正</a></div>
-    </div>
-    <div class="compare-wrap">
-      <table class="compare">
-        <thead><tr><th scope="col"></th><th scope="col" class="us">持平 LEVEL</th><th scope="col">台灣事實查核中心</th><th scope="col">MyGoPen</th><th scope="col">Cofacts 真的假的</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">查核模式</th><td class="us">彙整比對＋自製查核</td><td>專業編輯團隊長文查核</td><td>快速闢謠、LINE 機器人</td><td>群眾協作、志工回覆</td></tr>
-          <tr><th scope="row">選題透明</th><td class="us">全部進件與落選理由公開</td><td>公開查核原則</td><td>未見公開選題紀錄</td><td>進件公開，由志工自選</td></tr>
-          <tr><th scope="row">評等定義</th><td class="us">五級＋書面判準＋證據分級</td><td>新版改為結論寫在標題</td><td>標籤多元（錯誤、誤導、易誤解、詐騙…）</td><td>四種回覆類型</td></tr>
-          <tr><th scope="row">跨家比對</th><td class="us">自動交叉比對，標示一致／分歧</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-          <tr><th scope="row">審稿機制</th><td class="us">跨立場雙審</td><td>編輯台審核</td><td>編輯台審核</td><td>社群投票</td></tr>
-          <tr><th scope="row">修訂紀錄</th><td class="us">每次修改皆有公開 diff</td><td>更正政策</td><td>更正政策</td><td>回覆可增補、評價</td></tr>
-          <tr><th scope="row">開放資料</th><td class="us">JSON＋ClaimReview＋原始碼</td><td>RSS</td><td>RSS</td><td>CC BY-SA 4.0＋API</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="btns" style="margin-top:32px"><a class="btn ghost" href="about.html">閱讀完整分析 <span class="arr">→</span></a></div>
   </div>
 </section>
 
@@ -288,20 +111,15 @@
 
 <footer class="footer">
   <div class="wrap">
-    <div class="top">
-      <div class="wordmark">持平<small>LEVEL · 台灣事實查核</small></div>
-      <div><h4>資料</h4><ul><li><a href="data/feed.json">開放資料 JSON</a></li><li><a href="https://github.com/stwater20/fact" target="_blank" rel="noopener">原始碼 GitHub</a></li><li><a href="https://github.com/stwater20/fact/commits/main" target="_blank" rel="noopener">修訂紀錄</a></li></ul></div>
-      <div><h4>制度</h4><ul><li><a href="method.html">方法論</a></li><li><a href="method.html#corrections">更正政策</a></li><li><a href="about.html#funding">資金與獨立性</a></li></ul></div>
-      <div><h4>參與</h4><ul><li><a href="https://github.com/stwater20/fact/issues/new?template=claim.yml" target="_blank" rel="noopener">回報可疑訊息</a></li><li><a href="https://github.com/stwater20/fact/issues/new?template=correction.yml" target="_blank" rel="noopener">申請更正</a></li><li><a href="https://github.com/stwater20/fact/issues" target="_blank" rel="noopener">選題帳本</a></li></ul></div>
+    <div class="cols">
+      <div><b>持平 LEVEL</b><p class="muted">台灣事實查核索引。無廣告、無追蹤、不設 Cookie。</p></div>
+      <div><h4>本站</h4><ul><li><a href="rules.html">收錄規則</a></li><li><a href="about.html">關於</a></li><li><a href="https://github.com/stwater20/fact/issues/new?template=correction.yml" target="_blank" rel="noopener">申請更正或移除</a></li></ul></div>
+      <div><h4>開放</h4><ul><li><a href="data/feed.json">開放資料 JSON</a></li><li><a href="https://github.com/stwater20/fact" target="_blank" rel="noopener">原始碼</a></li><li><a href="https://github.com/stwater20/fact/commits/main" target="_blank" rel="noopener">修訂紀錄</a></li></ul></div>
     </div>
-    <div class="bottom">
-      <span>彙整內容著作權屬各原單位，本站只引用標題與連結 · Cofacts 資料採 CC BY-SA 4.0</span>
-      <span>本站原創內容採 CC BY-SA 4.0 · 程式碼採 MIT</span>
-    </div>
+    <div class="fine"><span>各則查核的著作權屬原單位，本站只列標題與連結 · Cofacts 資料採 CC BY-SA 4.0</span><span>本站文字採 CC BY-SA 4.0 · 程式碼採 MIT</span></div>
   </div>
 </footer>
 
-<div class="tip" id="tip" role="tooltip"></div>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

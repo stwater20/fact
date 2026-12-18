@@ -20,8 +20,10 @@
   --hand: "Iansui", "LXGW WenKai TC", "Kaiti TC", "BiauKai", "DFKai-SB", serif;
   --num: "Instrument Serif", "Noto Serif TC", serif;
 
-  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --seal: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --round: "Huninn", "jf-openhuninn", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --sans: "Huninn", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --black: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --wrap: 1240px;
@@ -112,13 +114,13 @@ a:hover { color: var(--zhu-ink); }
 /* ── 共用 ───────────────────────────────────────────────── */
 .kicker { display: flex; align-items: center; gap: 12px; font: 600 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--zhu); margin-bottom: 20px; }
 .kicker::before { content: ""; width: 36px; height: 2px; background: currentColor; }
-.display { font: 900 clamp(48px, 7.4vw, 112px)/1.02 var(--serif); letter-spacing: -.01em; margin: 0; }
+.display { font: 400 clamp(48px, 7.4vw, 112px)/1.12 var(--round); letter-spacing: .01em; margin: 0; }
 .display.sm { font-size: clamp(44px, 6vw, 88px); }
 .lead { font-size: clamp(16.5px, 1.5vw, 19px); line-height: 1.85; color: var(--ink-2); max-width: 30em; margin: 24px 0 0; }
 .section { padding: clamp(72px, 10vw, 140px) 0; border-bottom: 1px solid var(--ink); }
 .section.tint { background: var(--paper-2); }
 .sec-head { margin-bottom: clamp(36px, 5vw, 64px); max-width: 860px; }
-.sec-head h2 { font: 900 clamp(34px, 4.6vw, 64px)/1.15 var(--serif); margin: 0; }
+.sec-head h2 { font: 400 clamp(34px, 4.6vw, 64px)/1.15 var(--round); margin: 0; }
 .sec-head .sub { color: var(--ink-2); margin: 18px 0 0; max-width: 40em; }
 .btn {
   display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px;
@@ -134,7 +136,7 @@ a:hover { color: var(--zhu-ink); }
 .stamp {
   position: absolute; display: grid; place-items: center; gap: 2px; padding: .35em .7em .4em;
   border: .12em double currentColor; border-radius: .25em; color: var(--zhu);
-  font: 900 1em/1 var(--serif); letter-spacing: .12em; pointer-events: none;
+  font: 900 1em/1 var(--seal); letter-spacing: .12em; pointer-events: none;
   mix-blend-mode: multiply; transform: rotate(-11deg);
   -webkit-mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0,0,0,.55) 61%, #000 72%);
           mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0,0,0,.55) 61%, #000 72%);
@@ -151,7 +153,7 @@ a:hover { color: var(--zhu-ink); }
 .hero-meta .dim { color: var(--mute); }
 .hero-meta .right { margin-left: auto; }
 .proof { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(28px, 4vw, 64px); padding: clamp(36px, 5vw, 64px) 0 clamp(28px, 4vw, 48px); }
-.rumor { margin: 0; font: 900 clamp(30px, 4.7vw, 66px)/1.75 var(--sans); letter-spacing: .01em; color: var(--ink); }
+.rumor { margin: 0; font: 900 clamp(30px, 4.7vw, 66px)/1.75 var(--black); letter-spacing: .01em; color: var(--ink); }
 .stamp-hero { font-size: clamp(30px, 4.4vw, 60px); right: calc(300px + clamp(28px, 4vw, 64px) + 2%); bottom: 4%; opacity: 0; animation: thunk .5s 3s cubic-bezier(.3,1.6,.5,1) forwards; }
 
 .m { position: relative; }
@@ -197,7 +199,7 @@ a:hover { color: var(--zhu-ink); }
 }
 
 .verdict { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(24px, 5vw, 72px); align-items: end; border-top: 2px solid var(--ink); padding-top: clamp(28px, 4vw, 48px); }
-.verdict-h { font: 900 clamp(48px, 8vw, 124px)/1.02 var(--serif); letter-spacing: -.015em; margin: 0; position: relative; z-index: 0; }
+.verdict-h { font: 400 clamp(48px, 8vw, 124px)/1.1 var(--round); letter-spacing: .01em; margin: 0; position: relative; z-index: 0; }
 .verdict-h > span { display: block; }
 .verdict-h em { font-style: normal; position: relative; white-space: nowrap; z-index: 0; display: inline; }
 .verdict-h em::after {
@@ -211,7 +213,7 @@ a:hover { color: var(--zhu-ink); }
 /* ── ② 三秒實驗 ─────────────────────────────────────────── */
 .hold-sec { background: var(--zhu); color: var(--on-zhu); padding: clamp(72px, 10vw, 140px) 0; position: relative; overflow: hidden; }
 .hold-sec::before { /* 背景的巨大「3」 */
-  content: "3"; position: absolute; right: -4vw; bottom: -18vw; font: 900 62vw/1 var(--serif);
+  content: "3"; position: absolute; right: -4vw; bottom: -18vw; font: 400 62vw/1 var(--round);
   color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--on-zhu) 22%, transparent); pointer-events: none;
 }
 .hold-sec .kicker { color: var(--on-zhu); }
@@ -230,12 +232,12 @@ a:hover { color: var(--zhu-ink); }
 .hold-btn svg { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); transform: rotate(-90deg); }
 .hold-btn .track { fill: none; stroke: color-mix(in srgb, var(--on-zhu) 30%, transparent); stroke-width: 4; }
 .hold-btn .ring { fill: none; stroke: var(--on-zhu); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
-.hold-label { font: 900 clamp(34px, 3.6vw, 46px)/1.15 var(--serif); letter-spacing: .08em; text-align: center; }
-.hold-count { position: absolute; font: 900 clamp(90px, 11vw, 140px)/1 var(--serif); display: none; }
+.hold-label { font: 400 clamp(34px, 3.6vw, 46px)/1.15 var(--round); letter-spacing: .08em; text-align: center; }
+.hold-count { position: absolute; font: 400 clamp(90px, 11vw, 140px)/1 var(--round); display: none; }
 .hold-btn.holding .hold-label { display: none; }
 .hold-btn.holding .hold-count { display: block; }
 .hold-btn.done { background: var(--ink); color: var(--paper); }
-.hold-q { font: 700 clamp(20px, 2.2vw, 28px)/1.5 var(--serif); text-align: center; min-height: 3em; margin: 0; max-width: 18em; }
+.hold-q { font: 400 clamp(20px, 2.2vw, 28px)/1.5 var(--round); text-align: center; min-height: 3em; margin: 0; max-width: 18em; }
 @media (max-width: 860px) { .hold-grid { grid-template-columns: 1fr; } }
 
 /* ── ③ 停查比溯：巨大的四個字 ───────────────────────────── */
@@ -244,15 +246,15 @@ a:hover { color: var(--zhu-ink); }
 .glyphs li + li { padding-left: 22px; }
 .glyphs li:last-child { border-right: 0; }
 .glyph {
-  display: block; font: 200 clamp(110px, 16vw, 240px)/1 var(--serif); margin: 0 0 18px -.04em;
-  color: transparent; -webkit-text-stroke: 1.5px var(--ink);
-  transition: font-weight 1.4s var(--ease), color 1.1s var(--ease), -webkit-text-stroke-color .6s;
+  display: block; font: 400 clamp(110px, 16vw, 240px)/1 var(--round); margin: 0 0 18px -.04em;
+  color: transparent; -webkit-text-stroke: 2px var(--ink); transform: scale(.82) rotate(-6deg); transform-origin: 30% 80%;
+  transition: color .8s var(--ease), -webkit-text-stroke-color .6s, transform .9s cubic-bezier(.3,1.7,.5,1);
 }
-html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -webkit-text-stroke-color: transparent; }
-.glyphs li:nth-child(2) .glyph { transition-delay: .18s; } .glyphs li:nth-child(3) .glyph { transition-delay: .36s; } .glyphs li:nth-child(4) .glyph { transition-delay: .54s; }
-.glyphs.in li:hover .glyph { color: var(--zhu); font-weight: 400; transition-delay: 0s; transition-duration: .5s; }
+html:not(.js) .glyph, .glyphs.in .glyph { color: var(--ink); -webkit-text-stroke-color: transparent; transform: none; }
+.glyphs li:nth-child(2) .glyph { transition-delay: .14s; } .glyphs li:nth-child(3) .glyph { transition-delay: .28s; } .glyphs li:nth-child(4) .glyph { transition-delay: .42s; }
+.glyphs.in li:hover .glyph { color: var(--zhu); transform: rotate(6deg) scale(1.04); transition-delay: 0s; transition-duration: .4s; }
 .g-no { font: 600 11.5px var(--mono); letter-spacing: .16em; color: var(--zhu); }
-.g-body h3 { font: 900 24px/1.35 var(--serif); margin: 6px 0 8px; }
+.g-body h3 { font: 400 24px/1.35 var(--round); margin: 6px 0 8px; }
 .g-body p { margin: 0 0 20px; color: var(--ink-2); font-size: 15px; }
 @media (max-width: 900px) {
   .glyphs { grid-template-columns: 1fr 1fr; }
@@ -267,12 +269,12 @@ html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -
 
 /* ── ④ 標本室 ───────────────────────────────────────────── */
 .specimens { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); }
-.spec { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.spec { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
 .spec:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
 .spec-demo { position: relative; aspect-ratio: 16 / 10; border-bottom: 1.5px solid var(--ink); display: grid; place-items: center; overflow: hidden; padding: 18px; background: var(--paper-3); }
 .spec-text { padding: 20px 22px 24px; }
 .spec-no { font: 600 12px var(--mono); color: var(--zhu); letter-spacing: .14em; }
-.spec-text h3 { font: 900 23px/1.35 var(--serif); margin: 4px 0 6px; }
+.spec-text h3 { font: 400 23px/1.35 var(--round); margin: 4px 0 6px; }
 .spec-text p { margin: 0; font-size: 15px; color: var(--ink-2); }
 .spec-text .how { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--rule); color: var(--ink); }
 .spec-text .how::before { content: "怎麼看 → "; font: 600 12px var(--mono); color: var(--zhu); }
@@ -287,14 +289,14 @@ html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -
 .demo-photo .claim { position: absolute; left: 7%; top: 5%; z-index: 1; padding: 0 6px; font: 700 24px var(--hand); color: var(--zhu); transform: rotate(-8deg); background: linear-gradient(var(--zhu), var(--zhu)) 0 55% / 100% 3px no-repeat var(--paper-3); }
 
 /* 02 斷章取義 */
-.demo-cut p { margin: 0; font: 700 clamp(19px, 1.9vw, 23px)/1.9 var(--sans); text-align: center; }
+.demo-cut p { margin: 0; font: 700 clamp(19px, 1.9vw, 23px)/1.9 var(--black); text-align: center; }
 .demo-cut .faded { color: var(--mute); opacity: .45; outline: 1.5px dashed var(--mute); outline-offset: 3px; border-radius: 2px; }
 .demo-cut .kept { background: var(--ink); color: var(--paper); padding: 2px 8px; margin: 0 8px; border-radius: 3px; box-shadow: 4px 4px 0 var(--zhu); }
 .demo-cut .scissors { position: absolute; left: 20%; top: 18%; font-size: 30px; color: var(--zhu); transform: rotate(-20deg); }
 
 /* 03 AI 生成 */
 .demo-ai { gap: 14px; }
-.demo-ai .sign { background: var(--ink); color: var(--paper); font: 900 20px/1 var(--serif); padding: 12px 16px; border-radius: 4px; letter-spacing: .08em; }
+.demo-ai .sign { background: var(--ink); color: var(--paper); font: 400 20px/1 var(--round); padding: 12px 16px; border-radius: 4px; letter-spacing: .08em; }
 .demo-ai .glitch { position: relative; }
 .demo-ai .glitch::after { content: ""; position: absolute; inset: -8px -9px; border: 2.5px solid var(--zhu); border-radius: 50%; transform: rotate(-6deg); }
 .demo-ai .hand { display: flex; align-items: flex-end; gap: 5px; height: 64px; padding: 0 18px 0; border-bottom: 18px solid var(--ink-2); border-radius: 0 0 22px 22px; }
@@ -311,7 +313,7 @@ html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -
 .urlbar.ok .lock { color: var(--ink); }
 
 /* 05 假專家 */
-.demo-expert p { margin: 0; font: 700 clamp(18px, 1.8vw, 21px)/2 var(--serif); text-align: center; }
+.demo-expert p { margin: 0; font: 400 clamp(18px, 1.8vw, 21px)/2 var(--round); text-align: center; }
 .demo-expert .ring-word { position: relative; padding: 0 3px; }
 .demo-expert .ring-word::after { content: ""; position: absolute; inset: -2px -4px; border: 2px solid var(--zhu); border-radius: 50%; transform: rotate(-3deg); }
 .demo-expert .scribble { position: absolute; right: 8%; bottom: 10%; font: 700 21px var(--hand); color: var(--zhu); transform: rotate(-7deg); }
@@ -319,7 +321,7 @@ html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -
 
 /* 06 情緒標題 */
 .demo-shout { background: var(--ink); }
-.shout { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 8px; font: 900 22px/1.1 var(--sans); color: var(--paper); text-align: center; }
+.shout { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 8px; font: 900 22px/1.1 var(--black); color: var(--paper); text-align: center; }
 .shout span:nth-child(1) { font-size: 44px; color: var(--zhu); transform: rotate(-4deg); }
 .shout span:nth-child(2) { font-size: 40px; color: var(--zhu); }
 .shout span:nth-child(3) { font-size: 30px; background: var(--paper); color: var(--ink); padding: 0 6px; transform: rotate(2deg); }
@@ -336,7 +338,7 @@ html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -
   content: ""; position: absolute; left: 14px; right: 14px; top: -7px; height: 14px;
   background: radial-gradient(circle, var(--paper) 4.5px, transparent 5px) 0 0 / 20px 14px repeat-x;
 }
-.permit-head { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 0 14px; border-bottom: 2px solid var(--ink); font: 900 22px var(--serif); letter-spacing: .1em; }
+.permit-head { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 0 14px; border-bottom: 2px solid var(--ink); font: 400 22px var(--round); letter-spacing: .1em; }
 .permit-head .mono { font: 500 12px var(--mono); color: var(--mute); letter-spacing: .1em; }
 .permit label { display: flex; gap: 16px; align-items: flex-start; padding: 15px 4px; border-bottom: 1px solid var(--rule); cursor: pointer; font-size: 16.5px; }
 .permit label:hover { background: var(--paper-2); }
@@ -347,7 +349,7 @@ html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -
 .permit input:checked + span { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--zhu); text-decoration-thickness: 2px; }
 .permit-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; }
 .tally { font: 500 13px var(--mono); letter-spacing: .06em; margin: 0; }
-.tally .count::before { content: counter(done); font: 900 34px var(--serif); color: var(--zhu); margin-right: 3px; vertical-align: -4px; }
+.tally .count::before { content: counter(done); font: 400 34px var(--round); color: var(--zhu); margin-right: 3px; vertical-align: -4px; }
 .reset { background: none; border: 0; font: 500 13px var(--sans); color: var(--mute); text-decoration: underline; cursor: pointer; padding: 6px; }
 .permit .stamp { font-size: 42px; right: 26px; bottom: 64px; }
 .stamp-no { color: var(--mute); opacity: .35; }
@@ -359,10 +361,10 @@ html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -
 /* ── ⑥ 教家人：跑馬燈 ───────────────────────────────────── */
 .family { background: var(--ink); color: var(--paper); padding: clamp(64px, 8vw, 112px) 0; overflow: hidden; }
 .family .kicker { color: var(--zhu); }
-.family-head h2 { font: 700 clamp(20px, 2.2vw, 28px)/1.6 var(--serif); margin: 0 0 clamp(28px, 4vw, 48px); max-width: 30em; color: color-mix(in srgb, var(--paper) 85%, transparent); }
+.family-head h2 { font: 400 clamp(20px, 2.2vw, 28px)/1.6 var(--round); margin: 0 0 clamp(28px, 4vw, 48px); max-width: 30em; color: color-mix(in srgb, var(--paper) 85%, transparent); }
 .marquee { border-block: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); padding: clamp(14px, 2vw, 26px) 0; }
 .marquee .track { display: flex; width: max-content; align-items: center; gap: clamp(20px, 3vw, 44px); animation: marquee 32s linear infinite; }
-.marquee span { font: 900 clamp(46px, 8vw, 120px)/1.1 var(--serif); white-space: nowrap; }
+.marquee span { font: 400 clamp(46px, 8vw, 120px)/1.1 var(--round); white-space: nowrap; }
 .marquee span:nth-of-type(3n+2) { color: transparent; -webkit-text-stroke: 2px var(--paper); }
 .marquee i { font-style: normal; color: var(--zhu); font-size: clamp(30px, 4vw, 60px); }
 .marquee:hover .track { animation-play-state: paused; }
@@ -378,16 +380,16 @@ html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -
 .where-col a:hover::after { transform: translate(3px, -3px); color: var(--zhu); }
 .where-col b { display: block; font-size: 18px; }
 .where-col span { display: block; font-size: 14px; color: var(--mute); }
-.where-col .big-call b { font: 900 64px/1 var(--serif); color: var(--zhu); letter-spacing: .04em; }
+.where-col .big-call b { font: 400 64px/1 var(--round); color: var(--zhu); letter-spacing: .04em; }
 .where-col .big-call::after { content: "☎"; }
 @media (max-width: 860px) { .where { grid-template-columns: 1fr; } }
 
 /* ── ⑧ 關於本站 ─────────────────────────────────────────── */
 .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 96px); }
-.about-h { font: 900 clamp(44px, 5.6vw, 80px)/1.08 var(--serif); margin: 0; }
+.about-h { font: 400 clamp(44px, 5.6vw, 80px)/1.08 var(--round); margin: 0; }
 .about-body { font-size: 16px; }
 .about-body > p:first-child { font-size: 19px; line-height: 1.9; margin-top: 0; }
-.about-body h3 { font: 900 21px/1.4 var(--serif); margin: 36px 0 8px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.about-body h3 { font: 400 21px/1.4 var(--round); margin: 36px 0 8px; padding-top: 18px; border-top: 1px solid var(--rule); }
 .about-body p, .about-body li { color: var(--ink-2); }
 .about-body ul { padding-left: 1.2em; margin: 0; }
 .about-body li { margin: 8px 0; }
@@ -397,7 +399,7 @@ html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -
 .footer { background: var(--ink); color: var(--paper); padding: clamp(64px, 8vw, 120px) 0 28px; }
 .footer a { color: var(--paper); opacity: .8; }
 .footer a:hover { opacity: 1; color: #fff; }
-.footer-line { font: 900 clamp(48px, 9vw, 150px)/1.05 var(--serif); margin: 0; letter-spacing: -.01em; }
+.footer-line { font: 400 clamp(48px, 9vw, 150px)/1.12 var(--round); margin: 0; letter-spacing: .01em; }
 .footer-line > span { display: block; }
 .footer-line em { font-style: normal; color: var(--zhu); }
 .footer .bottom { margin-top: clamp(40px, 6vw, 80px); padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent); display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; font-size: 12.5px; }
@@ -406,7 +408,7 @@ html:not(.js) .glyph, .glyphs.in .glyph { font-weight: 900; color: var(--ink); -
 /* ── 頂端標語（本頁的 h1） ──────────────────────────────── */
 .top { padding: clamp(28px, 4vw, 48px) 0 0; }
 .top-kicker { margin: 0 0 12px; font: 600 12px/1 var(--mono); letter-spacing: .2em; color: var(--zhu); }
-.top-h1 { margin: 0; font: 700 clamp(24px, 3.1vw, 42px)/1.4 var(--serif); letter-spacing: .01em; text-wrap: wrap; }
+.top-h1 { margin: 0; font: 400 clamp(24px, 3.1vw, 42px)/1.4 var(--round); letter-spacing: .01em; text-wrap: wrap; }
 .top-h1 .ph { display: inline-block; }
 .top + .hero { padding-top: clamp(12px, 2vw, 24px); }
 
@@ -493,7 +495,7 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .split-ready .ch { opacity: 1; filter: none; transform: none; }
   .js .spec { opacity: 1; transform: none; }
-  .glyph { font-weight: 900; color: var(--ink); -webkit-text-stroke-color: transparent; }
+  .glyph { color: var(--ink); -webkit-text-stroke-color: transparent; transform: none; }
   .hold-btn::after { display: none; }
 }
 

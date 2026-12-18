@@ -1,5 +1,5 @@
 /* ==========================================================================
-   持平 LEVEL — 轉傳之前，先停三秒
+   轉傳之前，先停三秒 — 媒體識讀宣導
    原則：墨、紙、朱。刻意避開藍／綠／白／黃等台灣政黨色。
    ========================================================================== */
 
@@ -50,7 +50,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 0; }
 body {
   margin: 0;
   background: var(--paper);
@@ -89,29 +89,6 @@ a:hover { color: var(--zhu-ink); }
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--mute);
-}
-
-/* ── 刊頭 ───────────────────────────────────────────────── */
-.masthead {
-  position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--paper) 86%, transparent);
-  backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px);
-  border-bottom: 1px solid var(--ink);
-}
-.masthead .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; flex: none; }
-.brand:hover { color: inherit; }
-.brand .mark { width: 34px; height: 34px; flex: none; }
-.brand .zh { font: 900 22px/1 var(--serif); letter-spacing: .06em; display: block; }
-.brand .en { font: 500 9.5px/1 var(--mono); letter-spacing: .32em; color: var(--mute); margin-top: 4px; display: block; }
-.nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-.nav::-webkit-scrollbar { display: none; }
-.nav a { font-size: 14px; font-weight: 500; text-decoration: none; padding: 7px 12px; border-radius: 999px; color: var(--ink-2); white-space: nowrap; }
-.nav a:hover { background: var(--ink); color: var(--paper); }
-@media (max-width: 760px) {
-  .masthead .wrap { height: auto; flex-direction: column; align-items: stretch; gap: 0; padding-top: 10px; }
-  .nav { margin: 6px calc(-1 * var(--gut)) 0; padding: 0 var(--gut) 8px; }
-  .nav a { padding: 6px 10px; font-size: 13px; }
 }
 
 /* ── 共用 ───────────────────────────────────────────────── */
@@ -159,6 +136,7 @@ a:hover { color: var(--zhu-ink); }
 .stamp-hero { font-size: clamp(30px, 4.4vw, 60px); right: calc(300px + clamp(28px, 4vw, 64px) + 2%); bottom: 4%; opacity: 0; animation: thunk .5s 3s cubic-bezier(.3,1.6,.5,1) forwards; }
 
 .m { position: relative; }
+.m-circle, .m-box, .m-under, .m-wave { white-space: nowrap; }
 .m::after {
   content: attr(data-n); position: absolute; left: -.28em; top: -.42em; width: 1.55em; height: 1.55em;
   display: grid; place-items: center; border-radius: 50%; background: var(--zhu); color: var(--on-zhu);
@@ -407,9 +385,7 @@ a:hover { color: var(--zhu-ink); }
 .footer-line span { display: block; }
 .footer-line em { font-style: normal; color: var(--zhu); }
 .footer .bottom { margin-top: clamp(40px, 6vw, 80px); padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent); display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; font-size: 12.5px; }
-.footer .bottom > span:not(.wordmark) { opacity: .7; }
-.footer .wordmark { font: 900 22px var(--serif); letter-spacing: .08em; }
-.footer .wordmark small { font: 500 10px var(--mono); letter-spacing: .3em; opacity: .6; }
+.footer .bottom > span { opacity: .7; }
 
 /* ── 減少動態 ───────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,4 @@
-/* 持平 LEVEL — 三秒實驗與捲動效果。不收集任何資料。 */
+/* 轉傳之前，先停三秒 — 三秒實驗與捲動效果。不收集任何資料。 */
 (() => {
   "use strict";
   document.documentElement.classList.add("js");

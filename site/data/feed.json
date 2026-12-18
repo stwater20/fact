@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T08:54:13Z",
+ "generated_at": "2026-12-18T04:11:48Z",
  "scale": [
   "accurate",
   "mixed",
@@ -16,7 +16,7 @@
    "license": "引用標題與連結，著作權屬原單位",
    "ok": true,
    "fetched": 10,
-   "total": 10
+   "total": 11
   },
   "mygopen": {
    "name": "MyGoPen",
@@ -25,7 +25,7 @@
    "license": "引用標題與連結，著作權屬原單位",
    "ok": true,
    "fetched": 50,
-   "total": 50
+   "total": 51
   },
   "cofacts": {
    "name": "Cofacts 真的假的",
@@ -49,6 +49,36 @@
   }
  },
  "items": [
+  {
+   "id": "mygopen-fa10b9d198db",
+   "source": "mygopen",
+   "title": "長榮開通印度直航，桃園移民署擠滿辦簽證？偷開放印度移工？混淆航線開通與移工政策",
+   "original_title": "【誤導】長榮開通印度直航，桃園移民署擠滿辦簽證？偷開放印度移工？混淆航線開通與移工政策",
+   "url": "https://www.mygopen.com/2026/12/direct-flight.html",
+   "date": "2026-12-17T13:53:02Z",
+   "label": "誤導",
+   "verdict": "misleading",
+   "inferred": false,
+   "tags": [],
+   "topics": [
+    "社會民生"
+   ]
+  },
+  {
+   "id": "tfc-efaab60d137d",
+   "source": "tfc",
+   "title": "網傳「13家銀行存款盜轉」事件，受害者都曾下載惡意程式或點擊不明廣告",
+   "original_title": "網傳「13家銀行存款盜轉」事件，受害者都曾下載惡意程式或點擊不明廣告",
+   "url": "https://tfc-taiwan.org.tw/fact-check-reports/13-banks-deposit-theft-transfer-victims-downloaded-malware-clicked-ads/",
+   "date": "2026-12-17T10:21:30Z",
+   "label": "原文未標示評等",
+   "verdict": "unrated",
+   "inferred": false,
+   "tags": [],
+   "topics": [
+    "其他"
+   ]
+  },
   {
    "id": "tfc-57e021d1a656",
    "source": "tfc",
@@ -1002,7 +1032,27 @@
     "mygopen-aa7ad56cd262"
    ],
    "agreement": "agree",
+   "summary": "TFC 評為「錯誤」（依標題推定）、MyGoPen 評為「錯誤」：兩家結論一致。",
    "latest": "2026-12-16T06:43:29Z"
   }
- ]
+ ],
+ "digest": {
+  "window_days": 7,
+  "text": "近 7 日彙整 25 則查核，來自 TFC 11 則、MyGoPen 14 則。評等分布：錯誤 13 則、誤導 8 則、未評等 4 則，其中 7 則依標題推定。出現最多的主題是「社會民生」（9 則）。多家查核同一則訊息的有 1 組，結論一致 1 組、分歧 0 組。",
+  "total": 25,
+  "by_verdict": {
+   "false": 13,
+   "misleading": 8,
+   "mixed": 0,
+   "accurate": 0,
+   "unproven": 0,
+   "unrated": 4
+  },
+  "by_source": {
+   "mygopen": 14,
+   "tfc": 11
+  },
+  "inferred": 7,
+  "clusters": 1
+ }
 }

@@ -341,15 +341,97 @@ def build_clusters(items: list[dict], days: int = 21, threshold: float = 0.2) ->
             continue
         members.sort(key=lambda m: m["date"], reverse=True)
         rated = {m["verdict"] for m in members if m["verdict"] != "unrated"}
+        agreement = "agree" if len(rated) == 1 else ("disagree" if len(rated) > 1 else "unknown")
         clusters.append({
             "id": "c-" + hashlib.sha1("".join(sorted(m["id"] for m in members)).encode()).hexdigest()[:10],
             "title": members[0]["title"],
             "items": [m["id"] for m in members],
-            "agreement": "agree" if len(rated) == 1 else ("disagree" if len(rated) > 1 else "unknown"),
+            "agreement": agreement,
+            "summary": cluster_summary(members, agreement),
             "latest": members[0]["date"],
         })
     clusters.sort(key=lambda c: c["latest"], reverse=True)
     return clusters
+
+
+# ── 自動摘要：固定句型，由程式填入數字與原單位評等 ──────────
+# 刻意不使用形容詞、不改寫各家結論、不用 AI 生成，確保每次產出的語氣一致、可預期。
+
+VERDICT_ZH = {"accurate": "正確", "mixed": "部分正確", "misleading": "誤導",
+              "false": "錯誤", "unproven": "證據不足", "unrated": "未評等"}
+VERDICT_ORDER = ["false", "misleading", "mixed", "accurate", "unproven", "unrated"]
+ZH_NUM = {2: "兩", 3: "三", 4: "四", 5: "五", 6: "六"}
+
+
+def _short(source: str) -> str:
+    return SOURCES.get(source, {}).get("short", source)
+
+
+def _verdict_phrase(item: dict) -> str:
+    if item["verdict"] == "unrated":
+        return "未附評等"
+    phrase = f"評為「{VERDICT_ZH[item['verdict']]}」"
+    return phrase + "（依標題推定）" if item.get("inferred") else phrase
+
+
+def cluster_summary(members: list[dict], agreement: str) -> str:
+    """例：TFC 評為「錯誤」（依標題推定）、MyGoPen 評為「錯誤」：兩家結論一致。"""
+    by_source: dict[str, list[str]] = {}
+    order = list(SOURCES)  # 固定依來源順序排列，不依結論或時間，避免排序本身暗示輕重
+    for m in sorted(members, key=lambda m: (order.index(m["source"]) if m["source"] in order else 99, m["date"])):
+        phrases = by_source.setdefault(m["source"], [])
+        ph = _verdict_phrase(m)
+        if ph not in phrases:
+            phrases.append(ph)
+    parts = [f"{_short(src)} {'、'.join(ph)}" for src, ph in by_source.items()]
+    n = len(by_source)
+    tail = {
+        "agree": f"{ZH_NUM.get(n, n)}家結論一致。",
+        "disagree": "各家結論不同，建議閱讀原文比較。",
+        "unknown": "部分來源未附評等，暫時無法比較。",
+    }[agreement]
+    return "、".join(parts) + "：" + tail
+
+
+def build_digest(items: list[dict], clusters: list[dict], days: int = 7) -> dict:
+    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+    recent = [i for i in items if parse_date(i["date"]) >= cutoff]
+    by_verdict = {v: sum(1 for i in recent if i["verdict"] == v) for v in VERDICT_ORDER}
+    by_source: dict[str, int] = {}
+    topics: dict[str, int] = {}
+    for i in recent:
+        by_source[i["source"]] = by_source.get(i["source"], 0) + 1
+        for t in i["topics"]:
+            if t != "其他":
+                topics[t] = topics.get(t, 0) + 1
+    inferred = sum(1 for i in recent if i.get("inferred"))
+    recent_clusters = [c for c in clusters if parse_date(c["latest"]) >= cutoff]
+
+    if not recent:
+        text = f"近 {days} 日沒有新的查核資料。"
+    else:
+        srcs = "、".join(f"{_short(k)} {by_source[k]} 則" for k in SOURCES if k in by_source)
+        dist = "、".join(f"{VERDICT_ZH[v]} {n} 則" for v, n in by_verdict.items() if n)
+        text = f"近 {days} 日彙整 {len(recent)} 則查核，來自 {srcs}。評等分布：{dist}"
+        text += f"，其中 {inferred} 則依標題推定。" if inferred else "。"
+        if topics:
+            top = max(topics, key=lambda t: (topics[t], t))
+            text += f"出現最多的主題是「{top}」（{topics[top]} 則）。"
+        if recent_clusters:
+            agree = sum(1 for c in recent_clusters if c["agreement"] == "agree")
+            disagree = sum(1 for c in recent_clusters if c["agreement"] == "disagree")
+            text += f"多家查核同一則訊息的有 {len(recent_clusters)} 組，結論一致 {agree} 組、分歧 {disagree} 組。"
+        else:
+            text += "目前沒有多家查核同一則訊息的情形。"
+    return {
+        "window_days": days,
+        "text": text,
+        "total": len(recent),
+        "by_verdict": by_verdict,
+        "by_source": by_source,
+        "inferred": inferred,
+        "clusters": len(recent_clusters),
+    }
 
 
 # ── 主流程 ─────────────────────────────────────────────────
@@ -409,12 +491,14 @@ def main() -> int:
             "total": sum(1 for i in items if i["source"] == k),
         }
 
+    clusters = build_clusters(items)
     payload = {
         "generated_at": to_iso(datetime.now(timezone.utc)),
         "scale": ["accurate", "mixed", "misleading", "false", "unproven", "unrated"],
         "sources": sources,
         "items": items,
-        "clusters": build_clusters(items),
+        "clusters": clusters,
+        "digest": build_digest(items, clusters),
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     new = json.dumps(payload, ensure_ascii=False, indent=1)

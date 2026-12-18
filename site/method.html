@@ -56,6 +56,7 @@
         <li><a href="#review">跨立場雙審</a></li>
         <li><a href="#corrections">更正政策</a></li>
         <li><a href="#aggregate">彙整他家資料的規則</a></li>
+        <li><a href="#auto">自動摘要的句型</a></li>
       </ol>
     </aside>
 
@@ -128,6 +129,15 @@
         <li><strong>推定要標明</strong>：台灣事實查核中心的新版網站沒有附評等標籤，我們只在標題出現明確字詞時才推定（例如「不實」「AI 生成」換算為錯誤，「誤導」「過於簡化」換算為誤導），其餘標為「未評等」。推定結果一律加註「推定」，以原文為準。</li>
         <li><strong>規則公開</strong>：換算表與推定規則都在 <a href="https://github.com/stwater20/fact/blob/main/scripts/fetch_feeds.py" target="_blank" rel="noopener"><code>scripts/fetch_feeds.py</code></a>，任何人都能檢查並提出修改。</li>
         <li><strong>個資遮蔽</strong>：Cofacts 的原始訊息可能含有電話、Email 或 LINE ID，我們在顯示前會自動遮蔽。</li>
+      </ul>
+
+      <h2 id="auto">自動摘要的句型</h2>
+      <p>首頁的「自動摘要」和交叉比對下方的說明句，都由程式每 3 小時依固定句型產生。句型刻意寫得很單調：只填入數字和各家評等，不使用形容詞、不改寫各家結論，也不用 AI 生成，所以同樣的資料永遠產生同樣的句子。</p>
+      <ul>
+        <li><strong>交叉比對</strong>：「TFC 評為「錯誤」（依標題推定）、MyGoPen 評為「錯誤」：兩家結論一致。」結論不同時寫「各家結論不同，建議閱讀原文比較。」；有來源未附評等時寫「部分來源未附評等，暫時無法比較。」</li>
+        <li><strong>排列順序固定</strong>：各家依固定的來源順序列出，不依結論或時間排序，避免順序本身暗示誰比較重要。</li>
+        <li><strong>近 7 日摘要</strong>：只寫則數、來源、評等分布、推定筆數、最常見主題，以及交叉比對的一致與分歧組數。</li>
+        <li><strong>規則公開</strong>：句型寫在 <a href="https://github.com/stwater20/fact/blob/main/scripts/fetch_feeds.py" target="_blank" rel="noopener"><code>scripts/fetch_feeds.py</code></a> 的 <code>cluster_summary</code> 與 <code>build_digest</code>，產出的句子也存在<a href="data/feed.json">開放資料</a>中。</li>
       </ul>
       <div class="callout"><span class="eyebrow">資料來源與授權</span>台灣事實查核中心、MyGoPen：引用標題與連結，著作權屬原單位。Cofacts：CC BY-SA 4.0。法新社：透過 Google Fact Check Tools API 取得 ClaimReview 資料。</div>
     </article>

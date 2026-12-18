@@ -102,6 +102,7 @@
       document.getElementById("range").textContent = `${fmtShort.format(dates[0])}–${fmtShort.format(dates[dates.length - 1])}`;
     }
 
+    buildDigest();
     buildDistribution();
     buildFilters();
     render();
@@ -111,6 +112,14 @@
   function setText(id, n, unit) {
     const e = document.getElementById(id);
     e.replaceChildren(document.createTextNode(n), el("small", { text: unit.trim() }));
+  }
+
+  /* ── 自動摘要：句子由 scripts/fetch_feeds.py 依固定句型產生 ── */
+  function buildDigest() {
+    const box = document.getElementById("digest");
+    if (!box || !DATA.digest || !DATA.digest.text) return;
+    box.querySelector(".digest-text").textContent = DATA.digest.text;
+    box.hidden = false;
   }
 
   /* ── 分布圖：每家一條細分段條 ─────────────────────────── */
@@ -253,6 +262,7 @@
         el("div", {},
           el("span", { class: "agree " + c.agreement, title: desc }, c.agreement === "agree" ? "● " : c.agreement === "disagree" ? "◐ " : "○ ", `結論${label}`),
           el("h3", { text: c.title }),
+          c.summary ? el("p", { class: "cl-summary", text: c.summary }) : null,
           el("p", { style: "margin:10px 0 0;font-size:13px;color:var(--mute)", text: `${c.items.length} 篇查核 · 最新 ${ago(c.latest)}` })),
         el("div", { class: "cl-items" }, c.items.map((id) => byId[id]).filter(Boolean).map((i) => {
           const href = safeHref(i.url);

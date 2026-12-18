@@ -311,6 +311,11 @@ select.sel { appearance: none; border: 1px solid var(--rule); background: transp
 .empty { padding: 48px 0; text-align: center; color: var(--mute); grid-column: 1 / -1; }
 
 /* ── 分布圖 ─────────────────────────────────────────────── */
+.digest { border-left: 3px solid var(--ink); padding: 4px 0 4px 20px; margin: 0 0 40px; max-width: 860px; }
+.digest[hidden] { display: none; }
+.digest-text { margin: 10px 0 0; font-size: 17px; line-height: 1.8; }
+.digest-note { margin: 8px 0 0; font-size: 12.5px; color: var(--mute); }
+.digest-note a { color: inherit; }
 .dist { display: grid; grid-template-columns: 1fr 300px; gap: 48px; margin-bottom: 40px; align-items: start; }
 .dist-rows { display: grid; gap: 18px; }
 .dist-row { display: grid; grid-template-columns: 132px 1fr 56px; gap: 16px; align-items: center; }
@@ -346,6 +351,7 @@ details.table-view summary { cursor: pointer; color: var(--mute); font-family: v
 .agree { display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--sans); padding: 5px 12px; border-radius: 999px; border: 1px solid currentColor; }
 .agree.disagree { color: var(--zhu); }
 .agree.unknown { color: var(--mute); }
+.cl-summary { margin: 12px 0 0; font-size: 15px; line-height: 1.75; color: var(--ink-2); }
 .cl-items { display: grid; gap: 0; }
 .cl-item { display: grid; grid-template-columns: 96px 128px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); font-size: 14px; }
 .cl-item:last-child { border-bottom: 0; }

@@ -1,29 +1,23 @@
-name: 更正或移除申請
-description: 標題抓錯、連結失效、分組錯誤，或希望被收錄／不被收錄。申請內容會公開。
-title: "[更正] "
-labels: ["更正申請"]
+name: 回報錯誤
+description: 頁面內容有誤、連結失效，或看到政治類廣告？回報內容與處理結果都會公開。
+title: "[回報] "
+labels: ["回報"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        **這裡的內容全部公開，請勿貼上任何個人資料**（電話、地址、身分證字號、他人姓名與帳號）。
-        持平只是索引，無法修改其他單位的查核結論；對結論有意見，請直接聯繫原單位。
-  - type: dropdown
-    id: kind
-    attributes:
-      label: 申請類型
-      options: [標題或標籤抓錯, 連結失效, 「可能是同一則訊息」分組錯誤, 原單位已更正但本站未更新, 查核單位希望被收錄或不被收錄, 網站其他錯誤]
-    validations:
-      required: true
   - type: input
     id: url
     attributes:
-      label: 相關的網址或卡片標題
+      label: 有誤的頁面或項目
+      placeholder: 網址，或段落標題（例如「六種常見手法」）
     validations:
       required: true
   - type: textarea
     id: issue
     attributes:
-      label: 說明
+      label: 哪裡有誤？
     validations:
       required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 佐證資料
+      description: 請盡量提供一手資料（原始文件、官方統計、完整影音）的連結。

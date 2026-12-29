@@ -374,14 +374,14 @@ html:not(.js) .glyph, .glyphs.in .glyph { color: var(--ink); -webkit-text-stroke
 /* ── ⑦ 去哪裡查 ─────────────────────────────────────────── */
 .where { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
 .where h3 { font: 600 12px var(--mono); letter-spacing: .16em; color: var(--mute); margin: 0; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
-.where-col a { display: block; padding: 16px 28px 16px 0; border-bottom: 1px solid var(--rule); text-decoration: none; position: relative; transition: padding .25s var(--ease), background .25s; }
-.where-col a::after { content: "↗"; position: absolute; right: 4px; top: 18px; font: 500 16px var(--mono); color: var(--mute); transition: transform .25s var(--ease), color .2s; }
+.where-col a { display: block; padding: 16px 0; border-bottom: 1px solid var(--rule); text-decoration: none; position: relative; transition: padding .25s var(--ease), background .25s; }
+.where-col .big-call::after { content: "☎"; position: absolute; right: 4px; top: 18px; font: 500 16px var(--mono); color: var(--mute); transition: transform .25s var(--ease), color .2s; }
 .where-col a:hover { padding-left: 10px; background: var(--paper-2); color: inherit; }
-.where-col a:hover::after { transform: translate(3px, -3px); color: var(--zhu); }
+.where-col .big-call:hover::after { transform: translate(3px, -3px); color: var(--zhu); }
 .where-col b { display: block; font-size: 18px; }
 .where-col span { display: block; font-size: 14px; color: var(--mute); }
 .where-col .big-call b { font: 400 64px/1 var(--round); color: var(--zhu); letter-spacing: .04em; }
-.where-col .big-call::after { content: "☎"; }
+.where-col .big-call { padding-right: 28px; }
 @media (max-width: 860px) { .where { grid-template-columns: 1fr; } }
 
 /* ── ⑧ 關於本站 ─────────────────────────────────────────── */
@@ -404,6 +404,8 @@ html:not(.js) .glyph, .glyphs.in .glyph { color: var(--ink); -webkit-text-stroke
 .footer-line em { font-style: normal; color: var(--zhu); }
 .footer .bottom { margin-top: clamp(40px, 6vw, 80px); padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent); display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; font-size: 12.5px; }
 .footer .bottom > span { opacity: .7; }
+.footer .bottom > span:last-child { opacity: 1; }
+.footer .bottom a { display: inline-flex; gap: 5px; align-items: center; min-height: 40px; vertical-align: middle; white-space: nowrap; }
 
 /* ── 頂端標語（本頁的 h1） ──────────────────────────────── */
 .top { padding: clamp(28px, 4vw, 48px) 0 0; }
